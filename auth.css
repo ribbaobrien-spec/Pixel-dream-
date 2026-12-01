@@ -1,0 +1,18 @@
+.pd-auth-button{border:1px solid #a78bfa77;border-radius:24px;padding:9px 14px;background:#a78bfa1b;color:#e5dcff;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.pd-auth-button:disabled{opacity:.65;cursor:not-allowed}
+.pd-auth-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#050611d9}
+.pd-auth-modal[hidden]{display:none}
+.pd-auth-card{width:min(440px,100%);max-height:90vh;overflow:auto;padding:24px;border:1px solid #ffffff22;border-radius:18px;background:#171629;color:#f6f4ff;box-shadow:0 24px 80px #0009}
+.pd-auth-card h2{margin:0 0 8px;font:600 22px 'Space Grotesk',sans-serif}
+.pd-auth-card p{color:#aaa7bd;font-size:12px;line-height:1.5}
+.pd-auth-card label{display:block;margin:14px 0 7px}
+.pd-auth-card input{height:44px;padding:0 12px}
+.pd-auth-actions{display:flex;gap:9px;margin-top:16px}
+.pd-auth-actions button{flex:1;min-height:42px;border:1px solid #a78bfa66;border-radius:10px;background:#a78bfa20;color:#eee7ff;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.pd-auth-actions button.primary{background:linear-gradient(100deg,#a88af8,#d58bdc);color:#1b1230;border:0}
+.pd-auth-close{float:right;border:0;background:none;color:#ddd5f6;font-size:22px;cursor:pointer}
+.pd-auth-status{min-height:18px;color:#c4b5fd;font-size:11px}
+.pd-auth-status.error{color:#ff9caa}
+.pd-auth-history{margin-top:20px;border-top:1px solid #ffffff20;padding-top:14px}
+.pd-auth-history a{display:block;color:#d7caff;font-size:11px;padding:7px 0;overflow-wrap:anywhere}
+@media(max-width:480px){.pd-auth-button{padding:8px 10px;font-size:10px}.pd-auth-card{padding:19px}}
