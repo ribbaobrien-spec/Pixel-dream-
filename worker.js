@@ -21,15 +21,17 @@ function exceedsText(value, maximum) {
 
 async function verifySupabaseUser(request, env) {
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\\s+([A-Za-z0-9._~-]+)$/);
-  if (!match || !env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return false;
+  if (!authorization.startsWith("Bearer ") || !env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return false;
+  const token = authorization.slice(7).trim();
+  if (!token || token.length > 4096 || token.includes(" ")) return false;
   try {
-    const base = String(env.SUPABASE_URL).replace(/\\/+$/, "");
+    let base = String(env.SUPABASE_URL).trim();
+    while (base.endsWith("/")) base = base.slice(0, -1);
     const response = await fetch(base + "/auth/v1/user", {
       method: "GET",
       headers: {
         "apikey": env.SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + match[1]
+        "Authorization": "Bearer " + token
       }
     });
     if (!response.ok) return false;
