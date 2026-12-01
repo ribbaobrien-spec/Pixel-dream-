@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://hello-world-curly-water-4b09.ribbaobrien.workers.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://hello-world-curly-water-4b09.ribbaobrien.workers.dev https://challenges.cloudflare.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#090b16">
   <meta name="description" content="Create wallpapers, design logos, swap with companies, and share ideas with Pixel Dream.">
@@ -181,7 +181,10 @@
   <script src="script.js"></script>
   <script src="exchange.js"></script>
   <script src="ideas.js"></script>
-  <script src="./turnstile.js"></script>\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="./auth-config.js"></script>\n  <script src="./auth.js" defer></script>
+  <script src="./turnstile.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./auth-config.js"></script>
+  <script src="./auth.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script>
   <script src="pwa.js" defer></script>
 </body>
