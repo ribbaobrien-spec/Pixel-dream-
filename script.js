@@ -136,6 +136,13 @@ generateButton.addEventListener("click", async () => {
     return;
   }
 
+  const accessToken = await window.pixelDreamAuth?.getAccessToken();
+  if (!accessToken) {
+    setStatus("Sign in to your Pixel Dream account before generating images.", true);
+    window.pixelDreamAuth?.open();
+    return;
+  }
+
   setLoading(true);
   setStatus("Connecting to the AI image generator…");
 
