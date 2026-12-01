@@ -375,6 +375,13 @@ export default {
     }
 
     try {
+      if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+        return new Response("Account authentication is not configured.", {status:503,headers:corsHeaders});
+      }
+      if (!await verifySupabaseUser(request, env)) {
+        return new Response("Sign in to your Pixel Dream account before generating images.", {status:401,headers:corsHeaders});
+      }
+
       const body = await readJsonRequest(request, 4096);
       const prompt = cleanText(body.prompt);
       const size = body.size;
