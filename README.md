@@ -41,3 +41,12 @@ GitHub Pages serves the root of the `main` branch. Commits to `main` publish aut
 In Cloudflare, open the `hello-world-curly-water-4b09` Worker, then go to **Settings → Variables and Secrets**. Add `OPENAI_API_KEY` as a **Secret** and save. Do not add it as a public variable or commit it to GitHub.
 
 The Worker source is in `worker.js`. Deploy that file to the Worker service after changing its code.
+
+
+## User accounts and saved creations
+
+The account system uses Supabase Auth for email/password sign-up, email verification, sign-in, password reset, and sign-out. Image generation is protected by a verified Supabase access token: the browser sends the token to the Cloudflare Worker, and the Worker checks it with Supabase before calling OpenAI.
+
+Generated images can be saved to a private Supabase Storage bucket with per-user access policies. Setup instructions, required project configuration, and the SQL schema are in [AUTH_SETUP.md](./AUTH_SETUP.md) and [supabase/schema.sql](./supabase/schema.sql).
+
+Before enabling account features, create a Supabase project, configure `auth-config.js`, run the SQL schema, and add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to the Cloudflare Worker. Keep `OPENAI_API_KEY` and `TURNSTILE_SECRET` as Cloudflare Secrets. Never use a Supabase `service_role` key in the browser or repository.
