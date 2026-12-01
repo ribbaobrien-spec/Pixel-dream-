@@ -136,13 +136,20 @@ generateButton.addEventListener("click", async () => {
     return;
   }
 
+  const accessToken = await window.pixelDreamAuth?.getAccessToken();
+  if (!accessToken) {
+    setStatus("Sign in to your Pixel Dream account before generating images.", true);
+    window.pixelDreamAuth?.open();
+    return;
+  }
+
   setLoading(true);
   setStatus("Connecting to the AI image generator…");
 
   try {
     const response = await fetch(IMAGE_API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + accessToken },
       body: JSON.stringify({
         prompt: fullPrompt,
         size: imageSize,
@@ -167,7 +174,12 @@ generateButton.addEventListener("click", async () => {
     emptyPreview.hidden = true;
     downloadButton.disabled = false;
     newTabButton.disabled = false;
-    setStatus(activeMode === "logo" ? "Your logo idea is ready. Download it to keep it! ✨" : "Your wallpaper is ready. Enjoy your new screen! ✨");
+    try {
+      await window.pixelDreamAuth?.saveCreation(blob, fullPrompt, activeMode);
+      setStatus(activeMode === "logo" ? "Your logo is ready and saved to your account. ✨" : "Your wallpaper is ready and saved to your account. ✨");
+    } catch (saveError) {
+      setStatus("Your image is ready, but it could not be saved to your account. You can still download it.", true);
+    }
   } catch (error) {
     setStatus(error.message || "Something went wrong. Please try again.", true);
   } finally {

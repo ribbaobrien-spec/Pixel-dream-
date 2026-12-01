@@ -19,6 +19,29 @@ function exceedsText(value, maximum) {
   return typeof value === "string" && value.trim().length > maximum;
 }
 
+async function verifySupabaseUser(request, env) {
+  const authorization = request.headers.get("Authorization") || "";
+  if (!authorization.startsWith("Bearer ") || !env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return false;
+  const token = authorization.slice(7).trim();
+  if (!token || token.length > 4096 || token.includes(" ")) return false;
+  try {
+    let base = String(env.SUPABASE_URL).trim();
+    while (base.endsWith("/")) base = base.slice(0, -1);
+    const response = await fetch(base + "/auth/v1/user", {
+      method: "GET",
+      headers: {
+        "apikey": env.SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + token
+      }
+    });
+    if (!response.ok) return false;
+    const user = await response.json();
+    return typeof user?.id === "string" && user.id.length > 10;
+  } catch {
+    return false;
+  }
+}
+
 async function verifyTurnstile(token, env, expectedAction) {
   const secret = env.TURNSTILE_SECRET;
   if (!secret || typeof token !== "string" || !token || token.length > 2048) return false;
@@ -329,7 +352,7 @@ export default {
     const corsHeaders = {
       ...securityHeaders,
       "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Accept",
+      "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization",
       "Access-Control-Max-Age": "600",
       "Vary": "Origin"
     };
@@ -352,6 +375,13 @@ export default {
     }
 
     try {
+      if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+        return new Response("Account authentication is not configured.", {status:503,headers:corsHeaders});
+      }
+      if (!await verifySupabaseUser(request, env)) {
+        return new Response("Sign in to your Pixel Dream account before generating images.", {status:401,headers:corsHeaders});
+      }
+
       const body = await readJsonRequest(request, 4096);
       const prompt = cleanText(body.prompt);
       const size = body.size;
