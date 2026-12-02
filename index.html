@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://hello-world-curly-water-4b09.ribbaobrien.workers.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#090b16">
-  <meta name="description" content="Create wallpapers, design logos, swap with companies, and share ideas with Pixel Dream.">
+  <meta name="description" content="Create AI wallpapers, business logos and campaign visuals with Pixel Dream.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -24,7 +24,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Pixel Dream home"><span class="brand-mark">✦</span><span>pixel<span class="brand-light">dream</span></span></a>
-    <span class="top-note"><span class="live-dot"></span> YOUR WALLPAPER &amp; LOGO STUDIO</span>
+    <span class="top-note"><span class="live-dot"></span> YOUR AI CREATIVE STUDIO</span>
     <a class="github-link" href="https://github.com/ribbaobrien-spec/Pixel-dream-" target="_blank" rel="noreferrer">View project ↗</a>
     <button id="installApp" class="install-btn" type="button" hidden>Install app</button>
   </header>
@@ -46,6 +46,7 @@
     <div class="mode-switch" role="tablist" aria-label="Choose what to create">
       <button id="wallpaperTab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="wallpaperOptions">▣ &nbsp;Wallpaper</button>
       <button id="logoTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="logoOptions">✦ &nbsp;Business logo</button>
+      <button id="adTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="adOptions">▧ &nbsp;Marketing creative</button>
     </div>
 
     <section class="studio-grid" id="studioGrid">
@@ -78,6 +79,17 @@
           <p class="logo-help">Add your business name, then choose a style and colour palette.</p>
         </div>
 
+        <div id="adOptions" role="tabpanel" aria-labelledby="adTab" hidden>
+          <div class="field-grid logo-field-grid">
+            <div class="field"><label for="adBusinessName">BUSINESS OR BRAND NAME</label><input id="adBusinessName" maxlength="60" autocomplete="organization" placeholder="e.g. Acacia &amp; Co."></div>
+            <div class="field"><label for="adProduct">PRODUCT OR SERVICE</label><input id="adProduct" maxlength="100" placeholder="e.g. Fresh roasted coffee"></div>
+            <div class="field"><label for="adAudience">WHO IS IT FOR?</label><input id="adAudience" maxlength="100" placeholder="e.g. Coffee lovers in Nairobi"></div>
+            <div class="field"><label for="adOffer">OFFER OR CAMPAIGN MESSAGE</label><input id="adOffer" maxlength="120" placeholder="e.g. 15% off this weekend"></div>
+            <div class="field"><label for="adPlatform">CREATIVE FORMAT</label><select id="adPlatform"><option value="vertical social media story, 9:16 composition">Story / Reel cover · Vertical</option><option value="square social media feed advertisement, 1:1 composition">Instagram / Facebook post · Square</option><option value="wide website banner advertisement, 16:9 composition">Website banner · Wide</option></select></div>
+            <div class="field"><label for="adVisualStyle">VISUAL DIRECTION</label><select id="adVisualStyle"><option value="premium modern commercial photography">Premium commercial</option><option value="bold colourful graphic design">Bold and colourful</option><option value="minimal elegant editorial design">Minimal and elegant</option><option value="cinematic dramatic advertising art">Cinematic</option><option value="playful youthful illustration">Playful illustration</option></select></div>
+          </div>
+          <p class="logo-help">Create a campaign visual concept. Review generated lettering before publishing; AI-generated text may need correction in a design editor.</p>
+        </div>
         <div class="turnstile-check">
           <p>Complete the security check to create an image.</p>
           <div id="imageChallenge" class="turnstile-widget" aria-label="Image creation security check"></div>
