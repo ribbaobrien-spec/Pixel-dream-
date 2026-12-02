@@ -142,7 +142,7 @@ generateButton.addEventListener("click", async () => {
     }
     fullPrompt = buildAdPrompt();
     const format = document.getElementById("adPlatform").value;
-    imageSize = format.includes("9:16") ? "1024x1536" : format.includes("16:9") ? "1536x1024" : "1024x1024";
+    imageSize = format.includes("2:3") ? "1024x1536" : format.includes("16:9") ? "1536x1024" : "1024x1024";
   } else {
     const prompt = promptInput.value.trim();
     if (!prompt) {
@@ -191,7 +191,7 @@ generateButton.addEventListener("click", async () => {
     emptyPreview.hidden = true;
     downloadButton.disabled = false;
     newTabButton.disabled = false;
-    setStatus(activeMode === "logo" ? "Your logo idea is ready. Download it to keep it! ✨" : "Your wallpaper is ready. Enjoy your new screen! ✨");
+    setStatus(activeMode === "logo" ? "Your logo idea is ready. Download it to keep it! ✨" : activeMode === "ad" ? "Your campaign visual is ready. Review the image and any lettering before publishing. ✨" : "Your wallpaper is ready. Enjoy your new screen! ✨");
   } catch (error) {
     setStatus(error.message || "Something went wrong. Please try again.", true);
   } finally {
