@@ -3,9 +3,11 @@
   const createTab = document.getElementById("createWorkspaceTab");
   const exchangeTab = document.getElementById("exchangeWorkspaceTab");
   const ideasTab = document.getElementById("ideasWorkspaceTab");
+  const chartsTab = document.getElementById("chartsWorkspaceTab");
   const createWorkspace = document.getElementById("createWorkspace");
   const exchangeWorkspace = document.getElementById("exchangeWorkspace");
   const ideasWorkspace = document.getElementById("ideasWorkspace");
+  const chartsWorkspace = document.getElementById("chartsWorkspace");
   const form = document.getElementById("ideaForm");
   const feed = document.getElementById("ideaFeed");
   const status = document.getElementById("ideaStatus");
@@ -94,19 +96,23 @@
   }
 
   function activateWorkspace(active) {
-    const selected = {create:active==="create",exchange:active==="exchange",ideas:active==="ideas"};
+    const selected = {create:active==="create",exchange:active==="exchange",ideas:active==="ideas",charts:active==="charts"};
     createTab.setAttribute("aria-selected",String(selected.create));
     exchangeTab.setAttribute("aria-selected",String(selected.exchange));
     ideasTab.setAttribute("aria-selected",String(selected.ideas));
+    chartsTab.setAttribute("aria-selected",String(selected.charts));
     createWorkspace.hidden = !selected.create;
     exchangeWorkspace.hidden = !selected.exchange;
     ideasWorkspace.hidden = !selected.ideas;
+    chartsWorkspace.hidden = !selected.charts;
+    if (selected.charts) window.pixelDreamRenderCharts?.();
     if (selected.ideas) loadMessages();
   }
 
   createTab.addEventListener("click",() => activateWorkspace("create"));
   exchangeTab.addEventListener("click",() => activateWorkspace("exchange"));
   ideasTab.addEventListener("click",() => activateWorkspace("ideas"));
+  chartsTab.addEventListener("click",() => activateWorkspace("charts"));
   document.getElementById("refreshIdeas").addEventListener("click",() => loadMessages());
   document.getElementById("cancelIdeaReply").addEventListener("click",() => {
     replyTarget = null;
