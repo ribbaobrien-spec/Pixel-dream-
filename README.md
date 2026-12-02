@@ -1,6 +1,6 @@
 # Pixel Dream — AI Wallpaper & Logo Studio
 
-A responsive browser-based AI creation studio with a company swap board. Create wallpapers and business logo ideas, or post items and services your company can trade for something it needs.
+A responsive browser-based AI creation studio with a company swap board. Create wallpapers, business logo ideas, and marketing campaign visuals, or post items and services your company can trade for something it needs.
 
 ## Live site
 
@@ -41,3 +41,8 @@ GitHub Pages serves the root of the `main` branch. Commits to `main` publish aut
 In Cloudflare, open the `hello-world-curly-water-4b09` Worker, then go to **Settings → Variables and Secrets**. Add `OPENAI_API_KEY` as a **Secret** and save. Do not add it as a public variable or commit it to GitHub.
 
 The Worker source is in `worker.js`. Deploy that file to the Worker service after changing its code.
+
+
+## Marketing creative studio
+
+The Create workspace includes a marketing creative mode for generating campaign visual concepts. Enter a brand name, product or service, audience, optional offer, format, and visual direction. It uses the existing `/generate` Cloudflare Worker endpoint and existing Turnstile protection; it does not require a new API key or expose provider credentials. Review generated text and claims before publishing, because image models may render lettering imperfectly.
