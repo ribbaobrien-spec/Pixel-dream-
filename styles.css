@@ -109,3 +109,9 @@
 .cancel-reply{border:0;background:transparent;color:#d9cfff;text-decoration:underline;font:600 9px "DM Sans",sans-serif;cursor:pointer}
 @media(max-width:800px){.ideas-grid{grid-template-columns:1fr}.idea-board{min-height:360px}}
 @media(max-width:480px){.idea-card{padding:13px}.idea-card-message{font-size:10px}}
+
+
+/* Marketing creative mode */
+#adOptions .logo-help{margin-top:12px;line-height:1.6}
+#studioGrid.logo-mode .preview-stage{min-height:360px}
+@media(max-width:600px){.mode-switch{gap:7px}.mode-tab{flex:1 1 30%;min-width:0;padding:11px 8px;font-size:10px}#adOptions .field-grid{grid-template-columns:1fr}}
