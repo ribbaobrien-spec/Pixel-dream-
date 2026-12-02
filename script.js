@@ -14,10 +14,12 @@ const newTabButton = document.getElementById("newTab");
 const studioGrid = document.getElementById("studioGrid");
 const wallpaperTab = document.getElementById("wallpaperTab");
 const logoTab = document.getElementById("logoTab");
+const adTab = document.getElementById("adTab");
 const wallpaperOptions = document.getElementById("wallpaperOptions");
 const logoOptions = document.getElementById("logoOptions");
+const adOptions = document.getElementById("adOptions");
 const panelTitle = document.getElementById("panelTitle");
-const modeTabs = [wallpaperTab, logoTab];
+const modeTabs = [wallpaperTab, logoTab, adTab];
 
 // The API key stays in the Cloudflare Worker secret; the browser calls only this endpoint.
 const IMAGE_API_URL = "https://hello-world-curly-water-4b09.ribbaobrien.workers.dev/generate";
@@ -59,40 +61,41 @@ function clearPreview() {
 function setMode(mode) {
   activeMode = mode;
   const isLogo = mode === "logo";
-  wallpaperTab.setAttribute("aria-selected", String(!isLogo));
+  const isAd = mode === "ad";
+  wallpaperTab.setAttribute("aria-selected", String(!isLogo && !isAd));
   logoTab.setAttribute("aria-selected", String(isLogo));
-  wallpaperOptions.hidden = isLogo;
+  adTab.setAttribute("aria-selected", String(isAd));
+  wallpaperOptions.hidden = isLogo || isAd;
   logoOptions.hidden = !isLogo;
-  studioGrid.classList.toggle("logo-mode", isLogo);
-  panelTitle.textContent = isLogo ? "Design your business logo" : "Describe your dream";
-  generateButton.innerHTML = isLogo
-    ? '<span>✦</span> Generate my logo <span class="arrow">→</span>'
-    : '<span>✦</span> Generate my wallpaper <span class="arrow">→</span>';
-  emptyTitle.innerHTML = isLogo ? "Your new brand<br>starts here." : "Your next favourite<br>wallpaper starts here.";
-  emptyHint.textContent = isLogo ? "Add your details and create a logo idea" : "Write a prompt and hit generate";
-  resultImage.alt = isLogo ? "Your generated business logo" : "Your generated AI wallpaper";
-  loadingText.textContent = isLogo ? "Designing your logo…" : "Dreaming up your wallpaper…";
-  downloadButton.textContent = isLogo ? "↓ Download logo" : "↓ Download wallpaper";
-  setStatus(isLogo ? "Choose your business details, then create a logo." : "");
+  adOptions.hidden = !isAd;
+  studioGrid.classList.toggle("logo-mode", isLogo || isAd);
+  panelTitle.textContent = isLogo ? "Design your business logo" : isAd ? "Create a marketing campaign visual" : "Describe your dream";
+  const action = isLogo ? "logo" : isAd ? "marketing creative" : "wallpaper";
+  generateButton.innerHTML = '<span>✦</span> Generate my ' + action + ' <span class="arrow">→</span>';
+  emptyTitle.innerHTML = isLogo ? "Your new brand<br>starts here." : isAd ? "Your next campaign<br>starts here." : "Your next favourite<br>wallpaper starts here.";
+  emptyHint.textContent = isLogo ? "Add your details and create a logo idea" : isAd ? "Describe your offer and create a campaign visual" : "Write a prompt and hit generate";
+  resultImage.alt = isLogo ? "Your generated business logo" : isAd ? "Your generated marketing creative" : "Your generated AI wallpaper";
+  loadingText.textContent = isLogo ? "Designing your logo…" : isAd ? "Creating your campaign visual…" : "Dreaming up your wallpaper…";
+  downloadButton.textContent = isLogo ? "↓ Download logo" : isAd ? "↓ Download campaign visual" : "↓ Download wallpaper";
+  setStatus(isLogo ? "Choose your business details, then create a logo." : isAd ? "Add your campaign details, then create a marketing visual." : "");
   clearPreview();
 }
 
 modeTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     if (generateButton.disabled) return;
-    setMode(tab === logoTab ? "logo" : "wallpaper");
+    setMode(tab === logoTab ? "logo" : tab === adTab ? "ad" : "wallpaper");
   });
 });
 
 function setLoading(isLoading) {
   generateButton.disabled = isLoading;
   modeTabs.forEach((tab) => { tab.disabled = isLoading; });
+  const action = activeMode === "logo" ? "logo" : activeMode === "ad" ? "marketing creative" : "wallpaper";
   generateButton.innerHTML = isLoading
-    ? `<span>✦</span> Creating your ${activeMode === "logo" ? "logo" : "wallpaper"}…`
-    : activeMode === "logo"
-      ? '<span>✦</span> Generate my logo <span class="arrow">→</span>'
-      : '<span>✦</span> Generate my wallpaper <span class="arrow">→</span>';
-  loadingText.textContent = activeMode === "logo" ? "Designing your logo…" : "Dreaming up your wallpaper…";
+    ? `<span>✦</span> Creating your ${action}…`
+    : `<span>✦</span> Generate my ${action} <span class="arrow">→</span>`;
+  loadingText.textContent = activeMode === "logo" ? "Designing your logo…" : activeMode === "ad" ? "Creating your campaign visual…" : "Dreaming up your wallpaper…";
   loadingOverlay.hidden = !isLoading;
 }
 
@@ -104,6 +107,16 @@ function buildLogoPrompt() {
   const colors = document.getElementById("logoColors").value;
   const taglineText = tagline ? `Include the tagline exactly as “${tagline}”.` : "Do not add a tagline.";
   return `Design a polished, original business logo for “${name}” in the ${industry} industry. Show the business name exactly as “${name}”. ${taglineText} Use a ${logoStyle} design style and ${colors}. Create a simple memorable symbol paired with the name, with clear readable lettering and a balanced layout. Flat graphic design, centered on a plain white background. Logo only: no mockup, no extra words, no watermark.`;
+}
+
+function buildAdPrompt() {
+  const name = document.getElementById("adBusinessName").value.trim();
+  const product = document.getElementById("adProduct").value.trim();
+  const audience = document.getElementById("adAudience").value.trim();
+  const offer = document.getElementById("adOffer").value.trim();
+  const platform = document.getElementById("adPlatform").value;
+  const visualStyle = document.getElementById("adVisualStyle").value;
+  return `Create a polished advertising campaign visual for the brand “${name}”. Feature: ${product}. Target audience: ${audience || "general customers"}. Campaign message: ${offer || "discover the product"}. Format: ${platform}. Art direction: ${visualStyle}. Make the product or service the clear visual focus, with strong hierarchy, attractive composition, professional lighting, and a cohesive brand feel. Do not invent prices, claims, contact details, or guarantees. Avoid tiny or garbled lettering; leave clean space where accurate copy can be added later. No watermark.`;
 }
 
 generateButton.addEventListener("click", async () => {
@@ -119,6 +132,17 @@ generateButton.addEventListener("click", async () => {
     }
     fullPrompt = buildLogoPrompt();
     imageSize = "1024x1024";
+  } else if (activeMode === "ad") {
+    const name = document.getElementById("adBusinessName").value.trim();
+    const product = document.getElementById("adProduct").value.trim();
+    if (!name || !product) {
+      setStatus("Enter your brand name and product or service to create a campaign visual.", true);
+      (!name ? document.getElementById("adBusinessName") : document.getElementById("adProduct")).focus();
+      return;
+    }
+    fullPrompt = buildAdPrompt();
+    const format = document.getElementById("adPlatform").value;
+    imageSize = format.includes("9:16") ? "1024x1536" : format.includes("16:9") ? "1536x1024" : "1024x1024";
   } else {
     const prompt = promptInput.value.trim();
     if (!prompt) {
@@ -180,7 +204,7 @@ downloadButton.addEventListener("click", () => {
   if (!currentImageUrl) return;
   const link = document.createElement("a");
   link.href = currentImageUrl;
-  link.download = activeMode === "logo" ? "pixel-dream-business-logo.png" : "pixel-dream-wallpaper.png";
+  link.download = activeMode === "logo" ? "pixel-dream-business-logo.png" : activeMode === "ad" ? "pixel-dream-marketing-creative.png" : "pixel-dream-wallpaper.png";
   document.body.appendChild(link);
   link.click();
   link.remove();
