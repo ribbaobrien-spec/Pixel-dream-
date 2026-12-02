@@ -34,6 +34,7 @@
       <button id="createWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="createWorkspace">✦ &nbsp;Create</button>
       <button id="exchangeWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="exchangeWorkspace">⇄ &nbsp;Company exchange</button>
       <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace">✉ &nbsp;Ideas &amp; chat</button>
+      <button id="chartsWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="chartsWorkspace">▥ &nbsp;Charts</button>
     </div>
     <div id="createWorkspace" role="tabpanel" aria-labelledby="createWorkspaceTab">
     <section class="intro">
@@ -188,11 +189,33 @@
         </div>
       </div>
     </section>
+    <section id="chartsWorkspace" class="exchange-workspace charts-workspace" role="tabpanel" aria-labelledby="chartsWorkspaceTab" hidden>
+      <section class="exchange-intro">
+        <div class="eyebrow"><span>✧</span> YOUR CREATIVE ACTIVITY</div>
+        <h1>Studio <span>charts.</span></h1>
+        <p class="intro-copy">A simple view of the creations made on this device. Your activity stays in this browser.</p>
+      </section>
+      <div class="chart-summary">
+        <article class="panel chart-stat"><span>CREATIONS ON THIS DEVICE</span><strong id="chartTotal">0</strong><small>Successful generations recorded here</small></article>
+        <article class="panel chart-stat"><span>THIS WEEK</span><strong id="chartWeek">0</strong><small>Creations in the last seven days</small></article>
+        <article class="panel chart-stat"><span>MOST USED MODE</span><strong id="chartFavourite">—</strong><small>Based on your saved activity</small></article>
+      </div>
+      <div class="panel activity-chart-panel">
+        <div class="listing-header"><div><span class="step">01</span><h2>Creation activity</h2></div><span class="chart-local-label">ON THIS DEVICE</span></div>
+        <div id="creationChart" class="creation-chart" role="img" aria-label="Chart of creations by day"></div>
+      </div>
+      <div class="panel activity-chart-panel">
+        <div class="listing-header"><div><span class="step">02</span><h2>Creation types</h2></div></div>
+        <div id="creationTypes" class="creation-types"></div>
+        <p class="chart-footnote">These charts count successful image generations in this browser only. They are not company-wide analytics or conversion estimates.</p>
+      </div>
+    </section>
     <footer><span>✦ PIXEL DREAM</span><span>Made for your screens, businesses, and ideas.</span></footer>
   </main>
   <script src="script.js"></script>
   <script src="exchange.js"></script>
   <script src="ideas.js"></script>
+  <script src="charts.js"></script>
   <script src="./turnstile.js"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script>
   <script src="pwa.js" defer></script>

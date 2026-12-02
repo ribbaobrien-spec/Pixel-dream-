@@ -191,6 +191,12 @@ generateButton.addEventListener("click", async () => {
     emptyPreview.hidden = true;
     downloadButton.disabled = false;
     newTabButton.disabled = false;
+    try {
+      const history = JSON.parse(localStorage.getItem("pixel-dream-creation-history") || "[]");
+      history.push({ mode: activeMode, createdAt: new Date().toISOString() });
+      localStorage.setItem("pixel-dream-creation-history", JSON.stringify(history.slice(-500)));
+      window.dispatchEvent(new CustomEvent("pixel-dream-activity-updated"));
+    } catch { /* Local activity charts are optional; generation must still succeed. */ }
     setStatus(activeMode === "logo" ? "Your logo idea is ready. Download it to keep it! ✨" : activeMode === "ad" ? "Your campaign visual is ready. Review the image and any lettering before publishing. ✨" : "Your wallpaper is ready. Enjoy your new screen! ✨");
   } catch (error) {
     setStatus(error.message || "Something went wrong. Please try again.", true);

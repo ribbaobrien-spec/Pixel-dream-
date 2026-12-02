@@ -115,3 +115,62 @@
 #adOptions .logo-help{margin-top:12px;line-height:1.6}
 #studioGrid.logo-mode .preview-stage{min-height:360px}
 @media(max-width:600px){.mode-switch{gap:7px}.mode-tab{flex:1 1 30%;min-width:0;padding:11px 8px;font-size:10px}#adOptions .field-grid{grid-template-columns:1fr}}
+
+
+/* Pixel Dream dashboard refresh: desktop sidebar + mobile app navigation */
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);background:#090b16e8;border-bottom:1px solid #ffffff12;padding:14px clamp(16px,3vw,38px)}
+.layout{width:min(1540px,100%);max-width:none;margin:0 auto;padding:24px clamp(16px,2.5vw,34px) 40px;display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:28px;align-items:start}
+.workspace-switch{grid-column:1;grid-row:1 / span 5;position:sticky;top:92px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;margin:0;padding:12px 10px;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(180deg,#111426eF,#0b0e1beF);box-shadow:0 18px 50px #0003}
+.workspace-tab{width:100%;min-height:48px;text-align:left;padding:0 15px;border-radius:12px;font-size:12px;color:#bcb9d0;background:transparent;border-color:transparent}
+.workspace-tab[aria-selected="true"]{color:#171127;background:linear-gradient(100deg,#b69aff,#e39bdb);box-shadow:0 8px 24px #a78bfa25}
+#createWorkspace,#exchangeWorkspace,#ideasWorkspace,#chartsWorkspace,footer{grid-column:2;min-width:0}
+.intro{padding-top:20px}
+.intro h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2.5px}
+.studio-grid{gap:22px}
+.panel{border-color:#ffffff16;background:linear-gradient(145deg,#14182aee,#0d1020f2);box-shadow:0 16px 44px #0002}
+.controls-panel,.preview-column,.exchange-form,.exchange-listings,.idea-board,.activity-chart-panel{border-radius:18px}
+.mode-switch{justify-content:flex-start;gap:8px}
+.mode-tab{border-radius:11px}
+.preview-stage{border-radius:18px}
+.exchange-intro{padding-top:22px}
+.charts-workspace .exchange-intro{padding-top:22px}
+.chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.chart-stat{padding:20px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.chart-stat span,.chart-local-label{color:#9e9ab5;font-size:9px;font-weight:700;letter-spacing:1px}
+.chart-stat strong{font:700 clamp(26px,3vw,38px) "Space Grotesk",sans-serif;color:#f4efff}
+.chart-stat small{color:#9290a8;font-size:10px;line-height:1.5}
+.activity-chart-panel{padding:22px;margin-bottom:16px}
+.chart-local-label{padding:7px 10px;border:1px solid #a78bfa35;border-radius:20px;color:#cbb8ff;background:#a78bfa12}
+.creation-chart{height:190px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:clamp(8px,2vw,22px);padding:18px 4px 0;border-bottom:1px solid #ffffff20;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,#ffffff0b 47px,#ffffff0b 48px)}
+.chart-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+.chart-bar-track{height:135px;width:min(38px,75%);display:flex;align-items:flex-end;border-radius:9px 9px 3px 3px;background:#ffffff08;overflow:hidden}
+.chart-bar{width:100%;min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#e39bdb,#8b73ff)}
+.chart-day-label{font-size:9px;color:#9692aa}
+.chart-day-value{font-size:9px;color:#d8ceef}
+.creation-types{display:grid;gap:13px}
+.type-row{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;align-items:center;gap:12px;color:#c7c2d8;font-size:11px}
+.type-track{height:9px;border-radius:20px;background:#ffffff10;overflow:hidden}
+.type-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8b73ff,#e39bdb)}
+.chart-footnote{margin:18px 0 0;color:#88859e;font-size:10px;line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:180px minmax(0,1fr);gap:18px;padding-inline:16px}.workspace-switch{padding:9px 7px}.workspace-tab{padding:0 11px}.studio-grid{grid-template-columns:1fr}.preview-column{max-width:100%}}
+@media(max-width:640px){
+ .topbar{padding:11px 15px}.top-note,.github-link{display:none}.layout{display:block;padding:12px 13px 100px}
+ .workspace-switch{position:fixed;z-index:60;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:7px;border:1px solid #ffffff20;border-radius:17px;background:#101326f2;backdrop-filter:blur(20px);box-shadow:0 12px 36px #0009}
+ .workspace-tab{min-width:0;width:100%;min-height:49px;padding:5px 3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:1.2;white-space:normal;border-radius:11px}
+ #createWorkspace,#exchangeWorkspace,#ideasWorkspace,#chartsWorkspace{width:100%}
+ .intro{padding:20px 4px 16px}.intro h1{font-size:clamp(37px,11vw,52px);line-height:1.03}.intro-copy{font-size:12px}
+ .feature-row{flex-wrap:wrap;gap:8px 12px}
+ .mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .mode-tab{min-width:0;padding:9px 5px;font-size:9px;line-height:1.25}
+ .studio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .controls-panel{padding:17px}.preview-column{padding:0 4px}.preview-stage{min-height:330px}.phone-frame{width:min(270px,76vw)}
+ .exchange-intro{padding:22px 3px 18px}.exchange-intro h1{font-size:38px}
+ .exchange-grid,.ideas-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .exchange-form,.exchange-listings,.idea-board{padding:16px}
+ .chart-summary{grid-template-columns:1fr;gap:9px}.chart-stat{padding:15px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+ .chart-stat span{grid-column:1}.chart-stat strong{grid-column:2;grid-row:1 / span 2;align-self:center}.chart-stat small{grid-column:1}
+ .activity-chart-panel{padding:16px}.creation-chart{height:170px;gap:7px}.chart-bar-track{height:112px;width:min(30px,85%)}
+ .type-row{grid-template-columns:82px minmax(0,1fr) 25px;gap:8px;font-size:10px}
+ footer{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.workspace-tab,.panel{transition:none!important}}
