@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pixel Dream">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/pixel-dream-app.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/app-icon-192.png">
   <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
   <title>Pixel Dream — Creative Studio, Company Exchange &amp; Ideas</title>
@@ -19,12 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
   <style>
     #pixelDreamWelcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 38%,#29204d 0,#111326 42%,#080a14 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
     #pixelDreamWelcome.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
     #pixelDreamWelcome .welcome-card{width:min(520px,100%);text-align:center;padding:48px 28px;border:1px solid #b99aff35;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 28px 100px #0008;animation:welcomeRise .7s ease both}
-    #pixelDreamWelcome .welcome-mark{width:62px;height:62px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#b69aff,#e68bd4);color:#171126;font-size:35px;box-shadow:0 10px 38px #a78bfa55}
+    #pixelDreamWelcome .welcome-mark{width:72px;height:72px;margin:0 auto 22px;display:block;border-radius:20px;background:#090b16 url('./icons/pixel-dream-app.svg') center/cover no-repeat;box-shadow:0 10px 38px #a78bfa55}
     #pixelDreamWelcome h1{margin:0;color:#fff;font:700 clamp(27px,6vw,42px) "Space Grotesk",sans-serif;letter-spacing:-1.8px}
     #pixelDreamWelcome .welcome-tagline{margin:15px 0 26px;color:#d8c9ff;font:500 15px "DM Sans",sans-serif;letter-spacing:.2px}
     #pixelDreamWelcome .welcome-loading{margin:0 0 12px;color:#aaa5c2;font:500 10px "DM Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase}
@@ -38,22 +38,20 @@
 <body>
   <div id="pixelDreamWelcome" role="status" aria-label="Welcome to Pixel Dream. Preparing your creative experience.">
     <div class="welcome-card">
-      <div class="welcome-mark" aria-hidden="true">✦</div>
+      <div class="welcome-mark" aria-hidden="true"></div>
       <h1>Welcome to Pixel Dream</h1>
       <p class="welcome-tagline">Your satisfaction, our honor.</p>
       <p class="welcome-loading">Preparing your creative experience...</p>
       <div class="welcome-track" aria-hidden="true"><span></span></div>
     </div>
   </div>
-
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Pixel Dream home"><span class="brand-mark">✦</span><span>pixel<span class="brand-light">dream</span></span></a>
+    <a class="brand" href="#" aria-label="Pixel Dream home"><span class="brand-mark" aria-hidden="true"></span><span>pixel<span class="brand-light">dream</span></span></a>
     <span class="top-note"><span class="live-dot"></span> YOUR AI CREATIVE STUDIO</span>
     <a class="github-link" href="https://github.com/ribbaobrien-spec/Pixel-dream-" target="_blank" rel="noreferrer">View project ↗</a>
     <button id="installApp" class="install-btn" type="button" hidden>Install app</button>
   </header>
-
   <main class="layout">
     <div class="workspace-switch" role="tablist" aria-label="Choose a Pixel Dream area">
       <button id="createWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="createWorkspace">✦ &nbsp;Create</button>
@@ -61,176 +59,23 @@
       <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace">✉ &nbsp;Ideas &amp; chat</button>
     </div>
     <div id="createWorkspace" role="tabpanel" aria-labelledby="createWorkspaceTab">
-    <section class="intro">
-      <div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div>
-      <h1>Your ideas.<br><span>Made visible.</span></h1>
-      <p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p>
-      <div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div>
-    </section>
-
-    <div class="mode-switch" role="tablist" aria-label="Choose what to create">
-      <button id="wallpaperTab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="wallpaperOptions">▣ &nbsp;Wallpaper</button>
-      <button id="logoTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="logoOptions">✦ &nbsp;Business logo</button>
-      <button id="adTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="adOptions">▧ &nbsp;Marketing creative</button>
-    </div>
-
-    <section class="studio-grid" id="studioGrid">
-      <div class="panel controls-panel">
-        <div class="panel-heading"><div><span class="step">01</span><h2 id="panelTitle">Describe your dream</h2></div><span class="sparkle">✧</span></div>
-
-        <div id="wallpaperOptions" role="tabpanel" aria-labelledby="wallpaperTab">
-          <label for="prompt">WHAT SHOULD YOUR WALLPAPER LOOK LIKE?</label>
-          <textarea id="prompt" maxlength="500" placeholder="A glowing futuristic city floating above the clouds, dreamy purple sky, cinematic lighting..."></textarea>
-          <div class="prompt-examples">
-            <span class="muted-label">TRY A PROMPT</span>
-            <button class="chip" data-prompt="A majestic black panther in a neon-lit cyberpunk city, rain reflections, cinematic, ultra detailed">🐆 Neon panther</button>
-            <button class="chip" data-prompt="A peaceful Japanese garden at night, glowing lanterns, pink cherry blossoms, dreamy moonlight">🌸 Dream garden</button>
-            <button class="chip" data-prompt="An astronaut drifting through a colourful galaxy, planets and stars, breathtaking cosmic art">🚀 Deep space</button>
-          </div>
-          <div class="field-grid">
-            <div class="field"><label for="style">ART STYLE</label><select id="style"><option value="digital art, highly detailed">Digital art</option><option value="photorealistic photography">Photorealistic</option><option value="anime illustration">Anime</option><option value="3D render, polished">3D render</option><option value="minimalist abstract art">Minimal</option><option value="watercolour painting">Watercolour</option><option value="retro 16-bit pixel art">Pixel art</option><option value="surreal fantasy concept art">Fantasy</option></select></div>
-            <div class="field"><label for="size">WALLPAPER SIZE</label><select id="size"><option value="phone">Phone · 2:3</option><option value="tablet">Tablet · 2:3</option><option value="desktop">Desktop · 3:2</option><option value="square">Square · 1:1</option></select></div>
-          </div>
+      <section class="intro"><div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div><h1>Your ideas.<br><span>Made visible.</span></h1><p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p><div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div></section>
+      <div class="mode-switch" role="tablist" aria-label="Choose what to create"><button id="wallpaperTab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="wallpaperOptions">▣ &nbsp;Wallpaper</button><button id="logoTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="logoOptions">✦ &nbsp;Business logo</button><button id="adTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="adOptions">▧ &nbsp;Marketing creative</button></div>
+      <section class="studio-grid" id="studioGrid">
+        <div class="panel controls-panel"><div class="panel-heading"><div><span class="step">01</span><h2 id="panelTitle">Describe your dream</h2></div><span class="sparkle">✧</span></div>
+          <div id="wallpaperOptions" role="tabpanel" aria-labelledby="wallpaperTab"><label for="prompt">WHAT SHOULD YOUR WALLPAPER LOOK LIKE?</label><textarea id="prompt" maxlength="500" placeholder="A glowing futuristic city floating above the clouds, dreamy purple sky, cinematic lighting..."></textarea><div class="prompt-examples"><span class="muted-label">TRY A PROMPT</span><button class="chip" data-prompt="A majestic black panther in a neon-lit cyberpunk city, rain reflections, cinematic, ultra detailed">🐆 Neon panther</button><button class="chip" data-prompt="A peaceful Japanese garden at night, glowing lanterns, pink cherry blossoms, dreamy moonlight">🌸 Dream garden</button><button class="chip" data-prompt="An astronaut drifting through a colourful galaxy, planets and stars, breathtaking cosmic art">🚀 Deep space</button></div><div class="field-grid"><div class="field"><label for="style">ART STYLE</label><select id="style"><option value="digital art, highly detailed">Digital art</option><option value="photorealistic photography">Photorealistic</option><option value="anime illustration">Anime</option><option value="3D render, polished">3D render</option><option value="minimalist abstract art">Minimal</option><option value="watercolour painting">Watercolour</option><option value="retro 16-bit pixel art">Pixel art</option><option value="surreal fantasy concept art">Fantasy</option></select></div><div class="field"><label for="size">WALLPAPER SIZE</label><select id="size"><option value="phone">Phone · 2:3</option><option value="tablet">Tablet · 2:3</option><option value="desktop">Desktop · 3:2</option><option value="square">Square · 1:1</option></select></div></div></div>
+          <div id="logoOptions" role="tabpanel" aria-labelledby="logoTab" hidden><div class="field-grid logo-field-grid"><div class="field"><label for="businessName">BUSINESS NAME</label><input id="businessName" maxlength="60" autocomplete="organization" placeholder="e.g. Acacia &amp; Co."></div><div class="field"><label for="tagline">TAGLINE <span class="optional">OPTIONAL</span></label><input id="tagline" maxlength="80" placeholder="e.g. Made with care"></div><div class="field"><label for="industry">BUSINESS TYPE</label><select id="industry"><option value="food and drink">Food &amp; drink</option><option value="beauty and wellness">Beauty &amp; wellness</option><option value="technology">Technology</option><option value="retail and fashion">Retail &amp; fashion</option><option value="professional services">Professional services</option><option value="construction and home services">Construction &amp; home services</option><option value="education">Education</option><option value="travel and hospitality">Travel &amp; hospitality</option><option value="another industry">Another industry</option></select></div><div class="field"><label for="logoStyle">LOGO STYLE</label><select id="logoStyle"><option value="minimal geometric">Minimal &amp; geometric</option><option value="bold modern">Bold &amp; modern</option><option value="elegant monogram">Elegant monogram</option><option value="playful illustrated">Playful &amp; illustrated</option><option value="classic badge">Classic badge</option><option value="organic hand-drawn">Organic &amp; hand-drawn</option></select></div><div class="field"><label for="logoColors">COLOURS</label><select id="logoColors"><option value="deep navy and warm gold">Navy &amp; gold</option><option value="black and white">Black &amp; white</option><option value="forest green and cream">Forest &amp; cream</option><option value="terracotta and sand">Terracotta &amp; sand</option><option value="violet and soft pink">Violet &amp; pink</option><option value="bright colours chosen to suit the brand">Choose for me</option></select></div></div><p class="logo-help">Add your business name, then choose a style and colour palette.</p></div>
+          <div id="adOptions" role="tabpanel" aria-labelledby="adTab" hidden><div class="field-grid logo-field-grid"><div class="field"><label for="adBusinessName">BUSINESS OR BRAND NAME</label><input id="adBusinessName" maxlength="60" autocomplete="organization" placeholder="e.g. Acacia &amp; Co."></div><div class="field"><label for="adProduct">PRODUCT OR SERVICE</label><input id="adProduct" maxlength="100" placeholder="e.g. Fresh roasted coffee"></div><div class="field"><label for="adAudience">WHO IS IT FOR?</label><input id="adAudience" maxlength="100" placeholder="e.g. Coffee lovers in Nairobi"></div><div class="field"><label for="adOffer">OFFER OR CAMPAIGN MESSAGE</label><input id="adOffer" maxlength="120" placeholder="e.g. 15% off this weekend"></div><div class="field"><label for="adPlatform">CREATIVE FORMAT</label><select id="adPlatform"><option value="vertical social media creative, 2:3 composition">Story / Reel creative · Vertical (2:3)</option><option value="square social media feed advertisement, 1:1 composition">Instagram / Facebook post · Square</option><option value="wide website banner advertisement, 16:9 composition">Website banner · Wide</option></select></div><div class="field"><label for="adVisualStyle">VISUAL DIRECTION</label><select id="adVisualStyle"><option value="premium modern commercial photography">Premium commercial</option><option value="bold colourful graphic design">Bold and colourful</option><option value="minimal elegant editorial design">Minimal and elegant</option><option value="cinematic dramatic advertising art">Cinematic</option><option value="playful youthful illustration">Playful illustration</option></select></div></div><p class="logo-help">Create a campaign visual concept. Review generated lettering before publishing; AI-generated text may need correction in a design editor.</p></div>
+          <div class="turnstile-check"><p>Complete the security check to create an image.</p><div id="imageChallenge" class="turnstile-widget" aria-label="Image creation security check"></div></div><button id="generate" class="generate-btn" type="button"><span>✦</span> Generate my wallpaper <span class="arrow">→</span></button><p class="fine-print">Powered by AI image generation. Usage may incur API charges.</p><div id="status" class="status" role="status" aria-live="polite"></div>
         </div>
-
-        <div id="logoOptions" role="tabpanel" aria-labelledby="logoTab" hidden>
-          <div class="field-grid logo-field-grid">
-            <div class="field"><label for="businessName">BUSINESS NAME</label><input id="businessName" maxlength="60" autocomplete="organization" placeholder="e.g. Acacia &amp; Co."></div>
-            <div class="field"><label for="tagline">TAGLINE <span class="optional">OPTIONAL</span></label><input id="tagline" maxlength="80" placeholder="e.g. Made with care"></div>
-            <div class="field"><label for="industry">BUSINESS TYPE</label><select id="industry"><option value="food and drink">Food &amp; drink</option><option value="beauty and wellness">Beauty &amp; wellness</option><option value="technology">Technology</option><option value="retail and fashion">Retail &amp; fashion</option><option value="professional services">Professional services</option><option value="construction and home services">Construction &amp; home services</option><option value="education">Education</option><option value="travel and hospitality">Travel &amp; hospitality</option><option value="another industry">Another industry</option></select></div>
-            <div class="field"><label for="logoStyle">LOGO STYLE</label><select id="logoStyle"><option value="minimal geometric">Minimal &amp; geometric</option><option value="bold modern">Bold &amp; modern</option><option value="elegant monogram">Elegant monogram</option><option value="playful illustrated">Playful &amp; illustrated</option><option value="classic badge">Classic badge</option><option value="organic hand-drawn">Organic &amp; hand-drawn</option></select></div>
-            <div class="field"><label for="logoColors">COLOURS</label><select id="logoColors"><option value="deep navy and warm gold">Navy &amp; gold</option><option value="black and white">Black &amp; white</option><option value="forest green and cream">Forest &amp; cream</option><option value="terracotta and sand">Terracotta &amp; sand</option><option value="violet and soft pink">Violet &amp; pink</option><option value="bright colours chosen to suit the brand">Choose for me</option></select></div>
-          </div>
-          <p class="logo-help">Add your business name, then choose a style and colour palette.</p>
-        </div>
-
-        <div id="adOptions" role="tabpanel" aria-labelledby="adTab" hidden>
-          <div class="field-grid logo-field-grid">
-            <div class="field"><label for="adBusinessName">BUSINESS OR BRAND NAME</label><input id="adBusinessName" maxlength="60" autocomplete="organization" placeholder="e.g. Acacia &amp; Co."></div>
-            <div class="field"><label for="adProduct">PRODUCT OR SERVICE</label><input id="adProduct" maxlength="100" placeholder="e.g. Fresh roasted coffee"></div>
-            <div class="field"><label for="adAudience">WHO IS IT FOR?</label><input id="adAudience" maxlength="100" placeholder="e.g. Coffee lovers in Nairobi"></div>
-            <div class="field"><label for="adOffer">OFFER OR CAMPAIGN MESSAGE</label><input id="adOffer" maxlength="120" placeholder="e.g. 15% off this weekend"></div>
-            <div class="field"><label for="adPlatform">CREATIVE FORMAT</label><select id="adPlatform"><option value="vertical social media creative, 2:3 composition">Story / Reel creative · Vertical (2:3)</option><option value="square social media feed advertisement, 1:1 composition">Instagram / Facebook post · Square</option><option value="wide website banner advertisement, 16:9 composition">Website banner · Wide</option></select></div>
-            <div class="field"><label for="adVisualStyle">VISUAL DIRECTION</label><select id="adVisualStyle"><option value="premium modern commercial photography">Premium commercial</option><option value="bold colourful graphic design">Bold and colourful</option><option value="minimal elegant editorial design">Minimal and elegant</option><option value="cinematic dramatic advertising art">Cinematic</option><option value="playful youthful illustration">Playful illustration</option></select></div>
-          </div>
-          <p class="logo-help">Create a campaign visual concept. Review generated lettering before publishing; AI-generated text may need correction in a design editor.</p>
-        </div>
-        <div class="turnstile-check">
-          <p>Complete the security check to create an image.</p>
-          <div id="imageChallenge" class="turnstile-widget" aria-label="Image creation security check"></div>
-        </div>
-        <button id="generate" class="generate-btn" type="button"><span>✦</span> Generate my wallpaper <span class="arrow">→</span></button>
-        <p class="fine-print">Powered by AI image generation. Usage may incur API charges.</p>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="preview-column">
-        <div class="preview-top"><div><span class="step">02</span><h2>Your creation</h2></div><span class="preview-tag">LIVE PREVIEW</span></div>
-        <div class="preview-stage">
-          <div class="phone-frame">
-            <div class="phone-camera"></div>
-            <div id="emptyPreview" class="empty-preview">
-              <div class="empty-icon">✧</div>
-              <strong id="emptyTitle">Your next favourite<br>wallpaper starts here.</strong>
-              <span id="emptyHint">Write a prompt and hit generate</span>
-            </div>
-            <img id="resultImage" alt="Your generated AI wallpaper" hidden>
-            <div id="loadingOverlay" class="loading-overlay" hidden><div class="loader"></div><span id="loadingText">Dreaming up your wallpaper…</span><small>This can take a little moment</small></div>
-            <div class="phone-clock" id="phoneClock">09:41</div>
-            <div class="phone-date">Tuesday, November 11</div>
-          </div>
-          <div class="preview-glow"></div>
-        </div>
-        <div class="preview-actions"><button id="download" class="download-btn" disabled>↓ Download creation</button><button id="newTab" class="icon-btn" title="Open image in a new tab" disabled>↗</button></div>
-        <p class="preview-hint">Made for your screen, or your next big idea.</p>
-      </div>
-    </div>
-    <section id="exchangeWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="exchangeWorkspaceTab" hidden>
-      <section class="exchange-intro">
-        <div class="eyebrow"><span>✧</span> CONNECT. SWAP. GROW.</div>
-        <h1>Company <span>exchange.</span></h1>
-        <p class="intro-copy">Offer what your business has and find another company that needs it.</p>
+        <div class="preview-column"><div class="preview-top"><div><span class="step">02</span><h2>Your creation</h2></div><span class="preview-tag">LIVE PREVIEW</span></div><div class="preview-stage"><div class="phone-frame"><div class="phone-camera"></div><div id="emptyPreview" class="empty-preview"><div class="empty-icon">✧</div><strong id="emptyTitle">Your next favourite<br>wallpaper starts here.</strong><span id="emptyHint">Write a prompt and hit generate</span></div><img id="resultImage" alt="Your generated AI wallpaper" hidden><div id="loadingOverlay" class="loading-overlay" hidden><div class="loader"></div><span id="loadingText">Dreaming up your wallpaper…</span><small>This can take a little moment</small></div><div class="phone-clock" id="phoneClock">09:41</div><div class="phone-date">Tuesday, November 11</div></div><div class="preview-glow"></div></div><div class="preview-actions"><button id="download" class="download-btn" disabled>↓ Download creation</button><button id="newTab" class="icon-btn" title="Open image in a new tab" disabled>↗</button></div><p class="preview-hint">Made for your screen, or your next big idea.</p></div>
       </section>
-      <div class="exchange-grid">
-        <form id="listingForm" class="panel exchange-form">
-          <div class="panel-heading"><div><span class="step">01</span><h2>Post a swap offer</h2></div><span class="sparkle">✧</span></div>
-          <p class="exchange-note">Tell other businesses what you can trade and what you need.</p>
-          <div class="field"><label for="companyName">BUSINESS NAME</label><input id="companyName" name="company" maxlength="80" autocomplete="organization" required placeholder="e.g. Acacia &amp; Co."></div>
-          <div class="field"><label for="offeredItem">ITEM OR SERVICE YOU OFFER</label><input id="offeredItem" name="offeredItem" maxlength="120" required placeholder="e.g. 20 bags of roasted coffee"></div>
-          <div class="field"><label for="wantedItem">WHAT YOU WANT IN RETURN</label><input id="wantedItem" name="wantedItem" maxlength="120" required placeholder="e.g. printed packaging"></div>
-          <div class="field"><label for="tradeLocation">LOCATION <span class="optional">OPTIONAL</span></label><input id="tradeLocation" name="location" maxlength="100" autocomplete="address-level2" placeholder="e.g. Nairobi, Kenya"></div>
-          <div class="field"><label for="businessEmail">BUSINESS CONTACT EMAIL</label><input id="businessEmail" name="contactEmail" type="email" maxlength="160" autocomplete="email" required placeholder="you@yourcompany.com"></div>
-          <div class="field"><label for="tradeDetails">DETAILS <span class="optional">OPTIONAL</span></label><textarea id="tradeDetails" name="details" maxlength="500" placeholder="Add quantity, condition, or swap details."></textarea></div>
-          <input id="tradeWebsite" name="website" tabindex="-1" autocomplete="off" hidden>
-          <label class="consent-row"><input id="publicContactConsent" name="publicContactConsent" type="checkbox" required><span>I agree that my business name, offer, location, and contact email will be visible to visitors.</span></label>
-          <div class="turnstile-check">
-            <p>Complete the security check to post an offer.</p>
-            <div id="swapChallenge" class="turnstile-widget" aria-label="Offer posting security check"></div>
-          </div>
-          <button id="postListing" class="generate-btn" type="submit"><span>⇄</span> Post my swap offer <span class="arrow">→</span></button>
-          <p id="exchangeStatus" class="status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="panel exchange-listings">
-          <div class="listing-header"><div><span class="step">02</span><h2>Offers from companies</h2></div><button id="refreshListings" class="refresh-btn" type="button">↻ Refresh</button></div>
-          <p class="exchange-note">Contact a company directly to arrange a swap. Pixel Dream does not handle payments or deliveries.</p>
-          <section class="swap-chains" aria-labelledby="swapChainTitle">
-            <div class="swap-chain-heading"><div><span class="step">✧</span><h3 id="swapChainTitle">Possible swap chains</h3></div><span class="swap-chain-label">THREE COMPANIES</span></div>
-            <p class="swap-chain-intro">Find a three-way match where each company gets something it wants.</p>
-            <div id="swapChainFeed" class="swap-chain-feed" aria-live="polite"><div class="listing-message">Open Company exchange to find possible swap chains.</div></div>
-          </section>
-          <label class="search-label" for="listingSearch">SEARCH OFFERS</label>
-          <input id="listingSearch" type="search" placeholder="Search item, company, or location">
-          <div id="listingFeed" class="listing-feed" aria-live="polite"><div class="listing-message">Open Company exchange to load swap offers.</div></div>
-        </div>
-      </div>
-    </section>
-    <section id="ideasWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="ideasWorkspaceTab" hidden>
-      <section class="exchange-intro">
-        <div class="eyebrow"><span>✧</span> YOUR IDEAS SHAPE WHAT’S NEXT.</div>
-        <h1>Let’s <span>talk.</span></h1>
-        <p class="intro-copy">Leave me a note, ask a question, or share an idea with the Pixel Dream community.</p>
-      </section>
-      <div class="exchange-grid ideas-grid">
-        <form id="ideaForm" class="panel exchange-form">
-          <div class="panel-heading"><div><span class="step">01</span><h2>Start a conversation</h2></div><span class="sparkle">✧</span></div>
-          <p class="exchange-note">Posts appear on a public board so people can join in. Please don’t share private contact details.</p>
-          <div class="field"><label for="ideaDisplayName">DISPLAY NAME <span class="optional">OPTIONAL</span></label><input id="ideaDisplayName" name="displayName" maxlength="40" autocomplete="nickname" placeholder="Dreamer"></div>
-          <div class="field"><label for="ideaMessage">YOUR MESSAGE OR IDEA</label><textarea id="ideaMessage" name="message" maxlength="500" required placeholder="What would you love Pixel Dream to do next? Ask a question or reply to someone in the conversation."></textarea></div>
-          <p id="replyContext" class="reply-context" hidden><span id="replyContextText"></span><button id="cancelIdeaReply" class="cancel-reply" type="button">Cancel reply</button></p>
-          <input id="ideaWebsite" name="website" tabindex="-1" autocomplete="off" hidden>
-          <div class="turnstile-check">
-            <p>Complete the security check to share a message.</p>
-            <div id="ideaChallenge" class="turnstile-widget" aria-label="Idea board security check"></div>
-          </div>
-          <button id="postIdea" class="generate-btn" type="submit"><span>✧</span> Post to the conversation <span class="arrow">→</span></button>
-          <p id="ideaStatus" class="status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="panel idea-board">
-          <div class="listing-header"><div><span class="step">02</span><h2>Ideas &amp; conversation</h2></div><button id="refreshIdeas" class="refresh-btn" type="button">↻ Refresh</button></div>
-          <p class="exchange-note">I’d love to hear from you. Messages are public; use Reply to keep a conversation going.</p>
-          <p id="ideaBoardStatus" class="status idea-board-status" role="status" aria-live="polite"></p>
-          <div id="ideaFeed" class="idea-feed" aria-live="polite"><div class="listing-message">Open Ideas &amp; chat to load the conversation.</div></div>
-        </div>
-      </div>
-    </section>
+    </div>
+    <section id="exchangeWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="exchangeWorkspaceTab" hidden><section class="exchange-intro"><div class="eyebrow"><span>✧</span> CONNECT. SWAP. GROW.</div><h1>Company <span>exchange.</span></h1><p class="intro-copy">Offer what your business has and find another company that needs it.</p></section><div class="exchange-grid"><form id="listingForm" class="panel exchange-form"><div class="panel-heading"><div><span class="step">01</span><h2>Post a swap offer</h2></div><span class="sparkle">✧</span></div><p class="exchange-note">Tell other businesses what you can trade and what you need.</p><div class="field"><label for="companyName">BUSINESS NAME</label><input id="companyName" name="company" maxlength="80" autocomplete="organization" required placeholder="e.g. Acacia &amp; Co."></div><div class="field"><label for="offeredItem">ITEM OR SERVICE YOU OFFER</label><input id="offeredItem" name="offeredItem" maxlength="120" required placeholder="e.g. 20 bags of roasted coffee"></div><div class="field"><label for="wantedItem">WHAT YOU WANT IN RETURN</label><input id="wantedItem" name="wantedItem" maxlength="120" required placeholder="e.g. printed packaging"></div><div class="field"><label for="tradeLocation">LOCATION <span class="optional">OPTIONAL</span></label><input id="tradeLocation" name="location" maxlength="100" autocomplete="address-level2" placeholder="e.g. Nairobi, Kenya"></div><div class="field"><label for="businessEmail">BUSINESS CONTACT EMAIL</label><input id="businessEmail" name="contactEmail" type="email" maxlength="160" autocomplete="email" required placeholder="you@yourcompany.com"></div><div class="field"><label for="tradeDetails">DETAILS <span class="optional">OPTIONAL</span></label><textarea id="tradeDetails" name="details" maxlength="500" placeholder="Add quantity, condition, or swap details."></textarea></div><input id="tradeWebsite" name="website" tabindex="-1" autocomplete="off" hidden><label class="consent-row"><input id="publicContactConsent" name="publicContactConsent" type="checkbox" required><span>I agree that my business name, offer, location, and contact email will be visible to visitors.</span></label><div class="turnstile-check"><p>Complete the security check to post an offer.</p><div id="swapChallenge" class="turnstile-widget" aria-label="Offer posting security check"></div></div><button id="postListing" class="generate-btn" type="submit"><span>⇄</span> Post my swap offer <span class="arrow">→</span></button><p id="exchangeStatus" class="status" role="status" aria-live="polite"></p></form><div class="panel exchange-listings"><div class="listing-header"><div><span class="step">02</span><h2>Offers from companies</h2></div><button id="refreshListings" class="refresh-btn" type="button">↻ Refresh</button></div><p class="exchange-note">Contact a company directly to arrange a swap. Pixel Dream does not handle payments or deliveries.</p><section class="swap-chains" aria-labelledby="swapChainTitle"><div class="swap-chain-heading"><div><span class="step">✧</span><h3 id="swapChainTitle">Possible swap chains</h3></div><span class="swap-chain-label">THREE COMPANIES</span></div><p class="swap-chain-intro">Find a three-way match where each company gets something it wants.</p><div id="swapChainFeed" class="swap-chain-feed" aria-live="polite"><div class="listing-message">Open Company exchange to find possible swap chains.</div></div></section><label class="search-label" for="listingSearch">SEARCH OFFERS</label><input id="listingSearch" type="search" placeholder="Search item, company, or location"><div id="listingFeed" class="listing-feed" aria-live="polite"><div class="listing-message">Open Company exchange to load swap offers.</div></div></div></div></section>
+    <section id="ideasWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="ideasWorkspaceTab" hidden><section class="exchange-intro"><div class="eyebrow"><span>✧</span> YOUR IDEAS SHAPE WHAT’S NEXT.</div><h1>Let’s <span>talk.</span></h1><p class="intro-copy">Leave me a note, ask a question, or share an idea with the Pixel Dream community.</p></section><div class="exchange-grid ideas-grid"><form id="ideaForm" class="panel exchange-form"><div class="panel-heading"><div><span class="step">01</span><h2>Start a conversation</h2></div><span class="sparkle">✧</span></div><p class="exchange-note">Posts appear on a public board so people can join in. Please don’t share private contact details.</p><div class="field"><label for="ideaDisplayName">DISPLAY NAME <span class="optional">OPTIONAL</span></label><input id="ideaDisplayName" name="displayName" maxlength="40" autocomplete="nickname" placeholder="Dreamer"></div><div class="field"><label for="ideaMessage">YOUR MESSAGE OR IDEA</label><textarea id="ideaMessage" name="message" maxlength="500" required placeholder="What would you love Pixel Dream to do next? Ask a question or reply to someone in the conversation."></textarea></div><p id="replyContext" class="reply-context" hidden><span id="replyContextText"></span><button id="cancelIdeaReply" class="cancel-reply" type="button">Cancel reply</button></p><input id="ideaWebsite" name="website" tabindex="-1" autocomplete="off" hidden><div class="turnstile-check"><p>Complete the security check to share a message.</p><div id="ideaChallenge" class="turnstile-widget" aria-label="Idea board security check"></div></div><button id="postIdea" class="generate-btn" type="submit"><span>✧</span> Post to the conversation <span class="arrow">→</span></button><p id="ideaStatus" class="status" role="status" aria-live="polite"></p></form><div class="panel idea-board"><div class="listing-header"><div><span class="step">02</span><h2>Ideas &amp; conversation</h2></div><button id="refreshIdeas" class="refresh-btn" type="button">↻ Refresh</button></div><p class="exchange-note">I’d love to hear from you. Messages are public; use Reply to keep a conversation going.</p><p id="ideaBoardStatus" class="status idea-board-status" role="status" aria-live="polite"></p><div id="ideaFeed" class="idea-feed" aria-live="polite"><div class="listing-message">Open Ideas &amp; chat to load the conversation.</div></div></div></div></section>
     <footer><span>✦ PIXEL DREAM</span><span>Made for your screens, businesses, and ideas.</span></footer>
   </main>
-  <script src="script.js"></script>
-  <script src="exchange.js"></script>
-  <script src="ideas.js"></script>
-  <script src="./turnstile.js"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script>
-  <script src="pwa.js" defer></script>
-  <script>
-    (() => {
-      const welcome = document.getElementById("pixelDreamWelcome");
-      if (!welcome) return;
-      window.setTimeout(() => {
-        welcome.classList.add("is-leaving");
-        window.setTimeout(() => welcome.remove(), 600);
-      }, 2800);
-    })();
-  </script>
-
+  <script src="script.js"></script><script src="exchange.js"></script><script src="ideas.js"></script><script src="./turnstile.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script><script src="pwa.js" defer></script>
+  <script>(()=>{const welcome=document.getElementById("pixelDreamWelcome");if(!welcome)return;window.setTimeout(()=>{welcome.classList.add("is-leaving");window.setTimeout(()=>welcome.remove(),600)},2800)})();</script>
 </body>
 </html>
