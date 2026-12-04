@@ -12,7 +12,7 @@
   "categories": ["art", "photo", "graphics", "business", "shopping"],
   "icons": [
     {
-      "src": "./icons/pixel-dream-app.svg",
+      "src": "./icons/pixel-dream-app.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
