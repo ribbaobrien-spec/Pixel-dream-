@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixel-dream-shell-v8";
+const CACHE_NAME = "pixel-dream-shell-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,8 +9,7 @@ const APP_SHELL = [
   "./turnstile.js",
   "./pwa.js",
   "./manifest.webmanifest",
-  "./icons/app-icon-192.png",
-  "./icons/app-icon-512.png"
+  "./icons/pixel-dream-app.svg"
 ];
 
 self.addEventListener("install", (event) => {
