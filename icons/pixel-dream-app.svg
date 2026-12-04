@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ec27df"/><stop offset=".48" stop-color="#6838ff"/><stop offset="1" stop-color="#00eaff"/></linearGradient><radialGradient id="bg"><stop stop-color="#191044"/><stop offset="1" stop-color="#070918"/></radialGradient></defs>
+<defs>
+ <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16e7ff"/><stop offset=".52" stop-color="#7657ff"/><stop offset="1" stop-color="#f02bd7"/></linearGradient>
+ <radialGradient id="bg" cx="48%" cy="38%" r="75%"><stop stop-color="#1d2455"/><stop offset="1" stop-color="#070a18"/></radialGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<g fill="url(#g)"><path d="M116 405V106h176c83 0 132 43 132 116s-49 117-132 117h-91v66H116zm85-142h88c33 0 51-14 51-41s-18-40-51-40h-88v81z"/><path d="M356 345l39 39-39 39-39-39z"/></g>
-<path d="M60 332C139 143 348 70 456 154" fill="none" stroke="#00eaff" stroke-width="13" stroke-linecap="round"/>
-<path d="M63 337C150 455 343 429 455 300" fill="none" stroke="#ec27df" stroke-width="8" stroke-linecap="round"/>
-<g fill="#ec27df"><rect x="64" y="86" width="38" height="38" rx="5"/><rect x="112" y="48" width="24" height="24" rx="4"/></g>
+<g fill="none" stroke="url(#neon)" stroke-width="27" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)">
+ <path d="M256 91 397 172 397 337 256 421 115 337 115 172Z"/>
+ <path d="m256 91 0 164 141-83M256 255 115 172M256 255v166"/>
+ <path d="m174 207 82-47 82 47v96l-82 48-82-48Z" stroke-width="20"/>
+ <path d="m216 231 40-23 40 23v49l-40 23-40-23Z" stroke-width="16"/>
+</g>
+<g fill="#18eaff"><rect x="72" y="126" width="24" height="24" rx="5"/><rect x="108" y="82" width="16" height="16" rx="4"/></g>
+<g fill="#f02bd7"><rect x="414" y="118" width="24" height="24" rx="5"/><rect x="390" y="75" width="16" height="16" rx="4"/></g>
 </svg>
