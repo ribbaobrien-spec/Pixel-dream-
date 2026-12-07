@@ -115,3 +115,33 @@
 #adOptions .logo-help{margin-top:12px;line-height:1.6}
 #studioGrid.logo-mode .preview-stage{min-height:360px}
 @media(max-width:600px){.mode-switch{gap:7px}.mode-tab{flex:1 1 30%;min-width:0;padding:11px 8px;font-size:10px}#adOptions .field-grid{grid-template-columns:1fr}}
+
+
+/* Pixel Dream Studio v2 */
+:root{--pd-glass:rgba(23,25,45,.82)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #c5a7ff;outline-offset:3px}
+.workspace-tab{min-height:46px}
+.topbar{backdrop-filter:blur(18px);background:#090b16b8}
+.studio-dashboard{display:grid;grid-template-columns:.82fr 1.18fr;gap:20px;align-items:start}
+.studio-profile,.studio-gallery,.studio-market{min-width:0}
+.studio-market{grid-column:1/-1}
+.studio-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.studio-stats>div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;display:grid;gap:5px}
+.studio-stats strong{font:600 22px "Space Grotesk";color:#d7c6ff}
+.studio-stats span{font-size:9px;color:#9995b1}
+.creation-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.creation-card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#0d1020}
+.creation-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#17152a}
+.creation-card-body{padding:11px}
+.creation-card-title{font:600 11px "Space Grotesk";color:#eee9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creation-card-meta{font-size:9px;color:#9290aa;margin:5px 0 10px}
+.creation-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.creation-card-actions button{flex:1;min-height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:#d6c9ff;font:600 9px "DM Sans";cursor:pointer}
+.creation-card-actions button:hover{background:#a78bfa22}
+.market-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.market-checklist span{padding:12px;border-radius:10px;background:#ffffff06;border:1px solid var(--line);font-size:10px;color:#d3cde5}
+.market-plan{padding:15px;border:1px solid #c1a5ff35;border-radius:12px;background:#a78bfa0b}
+.market-plan strong{font:600 12px "Space Grotesk";color:#d9c8ff}
+.market-plan p{margin:7px 0 0;color:#a7a2ba;font-size:10px;line-height:1.6}
+@media(max-width:800px){.studio-dashboard{grid-template-columns:1fr}.studio-market{grid-column:auto}}
+@media(max-width:480px){.creation-gallery{grid-template-columns:1fr 1fr}.creation-card-body{padding:8px}.creation-card-actions button{font-size:8px;padding:0 5px}.market-checklist{grid-template-columns:1fr}.studio-stats strong{font-size:19px}}
