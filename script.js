@@ -186,6 +186,7 @@ generateButton.addEventListener("click", async () => {
     if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
     currentObjectUrl = URL.createObjectURL(blob);
     currentImageUrl = currentObjectUrl;
+    window.pixelDreamStudio?.saveCreation({blob, prompt:fullPrompt, mode:activeMode, size:imageSize});
     resultImage.src = currentObjectUrl;
     resultImage.hidden = false;
     emptyPreview.hidden = true;
