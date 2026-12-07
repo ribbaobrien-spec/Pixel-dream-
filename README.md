@@ -46,3 +46,24 @@ The Worker source is in `worker.js`. Deploy that file to the Worker service afte
 ## Marketing creative studio
 
 The Create workspace includes a marketing creative mode for generating campaign visual concepts. Enter a brand name, product or service, audience, optional offer, format, and visual direction. It uses the existing `/generate` Cloudflare Worker endpoint and existing Turnstile protection; it does not require a new API key or expose provider credentials. Review generated text and claims before publishing, because image models may render lettering imperfectly.
+
+
+## Pixel Dream Studio v2 upgrade
+
+The `My Studio` workspace adds a creator display name stored locally in the current browser and a private creation library backed by IndexedDB. Newly generated PNG images are saved on the same device/browser, with download and delete controls. This is not cloud backup, cross-device sync, or a user authentication system. Users should download important work.
+
+### Current product areas
+
+- **Creative studio:** wallpaper, logo, and campaign visual generation continue to use the existing Cloudflare Worker `/generate` endpoint. The OpenAI key remains a Worker secret; browser code does not contain it.
+- **Creator library:** local IndexedDB storage, download, and delete. No account or server-side image storage is introduced.
+- **Company exchange and community:** existing Worker-backed public swap and ideas endpoints remain unchanged.
+- **Digital marketplace:** product preparation is available through saved assets. Public product listings, paid downloads, checkout, creator payouts, and subscription billing are not active in this release.
+- **Accounts and payments:** a real multi-device account system and billing require trusted identity and payment providers, server-side webhook verification, order records, access control, privacy/terms/refund policies, and business verification. Do not collect card or mobile-money credentials in this static site.
+
+### Before enabling commercial checkout
+
+Choose a supported payment provider for the countries you will serve (for example, a Kenya-capable provider for M-Pesa/card payments and a separate international card option if needed). Configure credentials as Cloudflare Worker secrets, verify payment webhooks server-side, create orders only after verified payment, and grant download/subscription entitlements from the server. Never trust a browser success message as proof of payment. Add rate limits, spending limits, refund handling, customer support contact, and clear pricing before launch.
+
+### Deployment
+
+This remains a static GitHub Pages application with no build step. The service worker cache was bumped so returning visitors receive the new `studio.js` asset. Commits merged into `main` publish through GitHub Pages automatically. The existing Cloudflare Worker source and bindings are intentionally unchanged by this front-end upgrade.
