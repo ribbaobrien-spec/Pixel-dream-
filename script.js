@@ -221,3 +221,48 @@ document.getElementById("phoneClock").textContent = new Intl.DateTimeFormat([], 
 document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], {
   weekday: "long", month: "long", day: "numeric"
 }).format(new Date());
+
+// Pixel Dream workspace menu: accessible tab navigation and deep links.
+(() => {
+  const tabs = Array.from(document.querySelectorAll(".workspace-tab"));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  if (!tabs.length || tabs.some((tab, index) => !panels[index])) return;
+
+  const activateWorkspace = (selectedTab, { focus = false, updateHash = true } = {}) => {
+    const selectedIndex = tabs.indexOf(selectedTab);
+    if (selectedIndex < 0) return;
+
+    tabs.forEach((tab, index) => {
+      const active = index === selectedIndex;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[index].hidden = !active;
+    });
+
+    if (updateHash) {
+      const panelId = selectedTab.getAttribute("aria-controls");
+      const hash = panelId === "createWorkspace" ? "" : "#" + panelId;
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    }
+    if (focus) selectedTab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateWorkspace(tab));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateWorkspace(tabs[nextIndex], { focus: true });
+    });
+  });
+
+  const requestedPanel = location.hash.slice(1);
+  const requestedTab = tabs.find((tab) => tab.getAttribute("aria-controls") === requestedPanel);
+  const initialTab = requestedTab || tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+  activateWorkspace(initialTab, { updateHash: false });
+})();
