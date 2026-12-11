@@ -1,0 +1,166 @@
+(() => {
+  "use strict";
+  const DB_NAME = "pixel-dream-video-library";
+  const STORE = "videos";
+  const MAX_BYTES = 100 * 1024 * 1024;
+  const fileInput = document.getElementById("videoFile");
+  const preview = document.getElementById("videoPreview");
+  const previewEmpty = document.getElementById("videoPreviewEmpty");
+  const status = document.getElementById("videoStatus");
+  const saveButton = document.getElementById("saveVideo");
+  const gallery = document.getElementById("videoGallery");
+  const homepageToggle = document.getElementById("homepageVideoToggle");
+  const backdrop = document.getElementById("homepageVideoBackdrop");
+  const backgroundVideo = document.getElementById("homepageBackgroundVideo");
+  let selectedFile = null;
+  let selectedUrl = null;
+  let backgroundUrl = null;
+  const urls = new Set();
+
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("This browser does not support local video storage."));
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" });
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("Could not open your video library."));
+    });
+  }
+  async function withStore(mode, action) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, mode);
+      const request = action(tx.objectStore(STORE));
+      tx.oncomplete = () => { db.close(); resolve(request?.result); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Video library operation failed.")); };
+      tx.onabort = () => { db.close(); reject(tx.error || new Error("Video library operation was cancelled.")); };
+    });
+  }
+  const getAll = () => withStore("readonly", store => store.getAll());
+  const put = item => withStore("readwrite", store => store.put(item));
+  const remove = id => withStore("readwrite", store => store.delete(id));
+  const safeName = name => String(name || "Pixel Dream video").replace(/[<>\u0000-\u001f]/g, "").slice(0, 90);
+
+  function clearSelectedPreview() {
+    if (selectedUrl) URL.revokeObjectURL(selectedUrl);
+    selectedUrl = null;
+    selectedFile = null;
+    preview.pause();
+    preview.removeAttribute("src");
+    preview.load();
+    preview.hidden = true;
+    previewEmpty.hidden = false;
+    saveButton.disabled = true;
+    homepageToggle.disabled = true;
+    homepageToggle.checked = false;
+    status.textContent = "Select a video to preview it here.";
+  }
+  fileInput.addEventListener("change", () => {
+    clearSelectedPreview();
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const validType = ["video/mp4", "video/webm", "video/ogg"].includes(file.type) || /\.(mp4|webm|ogv)$/i.test(file.name);
+    if (!validType) { status.textContent = "Please choose an MP4, WebM, or OGG video."; return; }
+    if (file.size > MAX_BYTES) { status.textContent = "This video is larger than 100 MB. Choose a smaller file."; return; }
+    selectedFile = file;
+    selectedUrl = URL.createObjectURL(file);
+    preview.src = selectedUrl;
+    preview.hidden = false;
+    previewEmpty.hidden = true;
+    saveButton.disabled = false;
+    homepageToggle.disabled = false;
+    status.textContent = "Video ready. Preview it, then save it to your private library.";
+  });
+  homepageToggle.addEventListener("change", () => {
+    if (!selectedUrl) return;
+    if (homepageToggle.checked) {
+      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+      backgroundUrl = URL.createObjectURL(selectedFile);
+      backgroundVideo.src = backgroundUrl;
+      backdrop.classList.add("is-active");
+      backgroundVideo.play().catch(() => { status.textContent = "Tap play on the preview first; this browser blocked background autoplay."; });
+    } else {
+      backdrop.classList.remove("is-active");
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute("src");
+      backgroundVideo.load();
+      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+      backgroundUrl = null;
+    }
+  });
+  saveButton.addEventListener("click", async () => {
+    if (!selectedFile) return;
+    saveButton.disabled = true;
+    try {
+      await put({ id: crypto.randomUUID(), name: safeName(selectedFile.name), type: selectedFile.type, blob: selectedFile, createdAt: Date.now() });
+      status.textContent = "Saved on this device. Your video is not uploaded to a server.";
+      await refresh();
+    } catch (error) {
+      status.textContent = error.message || "Could not save this video. Check available device storage.";
+    } finally { saveButton.disabled = false; }
+  });
+
+  async function refresh() {
+    try {
+      const items = await getAll();
+      for (const url of urls) URL.revokeObjectURL(url);
+      urls.clear();
+      gallery.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "listing-message";
+        empty.textContent = "No saved videos yet. Choose a video above to get started.";
+        gallery.append(empty);
+        return;
+      }
+      items.sort((a, b) => b.createdAt - a.createdAt).forEach(item => {
+        const card = document.createElement("article");
+        card.className = "video-card";
+        const player = document.createElement("video");
+        const url = URL.createObjectURL(item.blob);
+        urls.add(url);
+        player.src = url;
+        player.controls = true;
+        player.playsInline = true;
+        player.preload = "metadata";
+        const body = document.createElement("div");
+        body.className = "video-card-body";
+        const title = document.createElement("div");
+        title.className = "video-card-title";
+        title.textContent = item.name;
+        const actions = document.createElement("div");
+        actions.className = "video-card-actions";
+        const download = document.createElement("button");
+        download.type = "button";
+        download.textContent = "Download";
+        download.addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = item.name || "pixel-dream-video";
+          document.body.append(a); a.click(); a.remove();
+        });
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "Delete";
+        del.addEventListener("click", async () => {
+          if (!window.confirm("Delete this video from this device?")) return;
+          try { await remove(item.id); await refresh(); }
+          catch (error) { status.textContent = error.message || "Could not delete this video."; }
+        });
+        actions.append(download, del);
+        body.append(title, actions);
+        card.append(player, body);
+        gallery.append(card);
+      });
+    } catch (error) {
+      gallery.textContent = error.message || "Video storage is unavailable in this browser.";
+    }
+  }
+  document.getElementById("refreshVideos").addEventListener("click", refresh);
+  window.addEventListener("beforeunload", () => {
+    if (selectedUrl) URL.revokeObjectURL(selectedUrl);
+    if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+    for (const url of urls) URL.revokeObjectURL(url);
+  });
+  refresh();
+})();
