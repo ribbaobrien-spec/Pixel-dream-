@@ -67,3 +67,10 @@ Choose a supported payment provider for the countries you will serve (for exampl
 ### Deployment
 
 This remains a static GitHub Pages application with no build step. The service worker cache was bumped so returning visitors receive the new `studio.js` asset. Commits merged into `main` publish through GitHub Pages automatically. The existing Cloudflare Worker source and bindings are intentionally unchanged by this front-end upgrade.
+
+
+## Digital Marketplace preparation workspace
+
+The Digital Marketplace workspace lets a creator choose an image already saved in My Studio and prepare a private product draft with a title, category, description, and indicative KSh price. Draft metadata is stored in this browser's local storage and image previews use the existing device-local IndexedDB library. Drafts are not uploaded, public, searchable by other users, or backed up to an account. Download and back up original PNG assets.
+
+**Commercial features are intentionally inactive:** there is no public product catalogue, customer checkout, payment collection, automated file delivery, creator balance, or payout processing. Do not enter payment credentials into the site. These capabilities require an account system, server-side product and order records, verified payment webhooks, entitlement checks, refund and dispute handling, and verified business/payment-provider onboarding. The existing Cloudflare Worker and its secrets are unchanged by the draft workspace.
