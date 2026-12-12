@@ -1,5 +1,14 @@
 (() => {
   const installButton = document.getElementById("installApp");
+
+  // Dismiss the welcome screen without an inline script (blocked by the strict CSP).
+  const welcome = document.getElementById("pixelDreamWelcome");
+  if (welcome) {
+    window.setTimeout(() => {
+      welcome.classList.add("is-leaving");
+      window.setTimeout(() => welcome.remove(), 600);
+    }, 2800);
+  }
   let installPrompt = null;
 
   if ("serviceWorker" in navigator) {
