@@ -132,6 +132,9 @@
     }
   });
   document.getElementById("refreshMarketProducts").addEventListener("click", refresh);
+  document.getElementById("openMarketplaceFromStudio").addEventListener("click", () => {
+    document.getElementById("marketplaceWorkspaceTab").click();
+  });
   document.getElementById("marketplaceWorkspaceTab").addEventListener("click", refresh);
   document.getElementById("studioWorkspaceTab").addEventListener("click", () => {
     if (!document.getElementById("marketplaceWorkspace").hidden) refresh();
