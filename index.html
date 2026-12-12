@@ -56,7 +56,7 @@
     <div class="workspace-switch" role="tablist" aria-label="Choose a Pixel Dream area">
       <button id="createWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="createWorkspace">✦ &nbsp;Create</button>
       <button id="exchangeWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="exchangeWorkspace">⇄ &nbsp;Company exchange</button>
-      <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace">✉ &nbsp;Ideas &amp; chat</button><button id="studioWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="studioWorkspace">▦ &nbsp;My Studio</button><button id="videoWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="videoWorkspace">▶ &nbsp;Video Studio</button>
+      <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace">✉ &nbsp;Ideas &amp; chat</button><button id="studioWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="studioWorkspace">▦ &nbsp;My Studio</button><button id="videoWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="videoWorkspace">▶ &nbsp;Video Studio</button><button id="marketplaceWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="marketplaceWorkspace">▧ &nbsp;Marketplace</button>
     </div>
     <div id="createWorkspace" role="tabpanel" aria-labelledby="createWorkspaceTab">
       <section class="intro"><div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div><h1>Your ideas.<br><span>Made visible.</span></h1><p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p><div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div></section>
@@ -96,6 +96,30 @@
         </section>
       </div>
     </section>
+    <section id="marketplaceWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="marketplaceWorkspaceTab" hidden>
+      <section class="exchange-intro"><div class="eyebrow"><span>✧</span> CREATE. CURATE. PREPARE TO SELL.</div><h1>Digital <span>Marketplace.</span></h1><p class="intro-copy">Turn your best creative work into polished digital product drafts.</p></section>
+      <div class="marketplace-dashboard">
+        <section class="panel marketplace-form-panel">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Prepare a product</h2></div><span class="listing-badge">PRIVATE DRAFT</span></div>
+          <p class="exchange-note">Choose an image already saved in My Studio. Add a product title, category, description and indicative price.</p>
+          <form id="marketplaceProductForm">
+            <div class="field"><label for="marketAsset">SAVED CREATION</label><select id="marketAsset" required><option value="">Loading your saved creations…</option></select></div>
+            <div class="field"><label for="marketTitle">PRODUCT TITLE</label><input id="marketTitle" maxlength="80" required placeholder="e.g. Neon Dreams Phone Wallpaper"></div>
+            <div class="field"><label for="marketCategory">CATEGORY</label><select id="marketCategory"><option value="Wallpaper">Wallpaper</option><option value="Logo concept">Logo concept</option><option value="Campaign visual">Campaign visual</option><option value="Digital art">Digital art</option></select></div>
+            <div class="field"><label for="marketPrice">INDICATIVE PRICE (KSh)</label><input id="marketPrice" type="number" min="1" max="1000000" step="1" required placeholder="e.g. 250"></div>
+            <div class="field"><label for="marketDescription">PRODUCT DESCRIPTION</label><textarea id="marketDescription" maxlength="500" required placeholder="Describe what the buyer receives, the intended use, and any important licence limits."></textarea></div>
+            <button id="saveMarketProduct" class="generate-btn" type="submit"><span>＋</span> Save product draft <span class="arrow">→</span></button>
+            <p id="marketplaceStatus" class="status" role="status" aria-live="polite">Drafts are saved privately in this browser. No product is published or sold.</p>
+          </form>
+        </section>
+        <section class="panel marketplace-products-panel">
+          <div class="listing-header"><div><span class="step">02</span><h2>Your product drafts</h2></div><button id="refreshMarketProducts" class="refresh-btn" type="button">↻ Refresh</button></div>
+          <div class="marketplace-state"><strong>Sales are not active yet</strong><p>Public listings, secure checkout, file delivery and creator payouts remain disabled until accounts, business verification, payment webhooks and refund processes are ready.</p></div>
+          <div id="marketplaceProductList" class="marketplace-product-list" aria-live="polite"><div class="listing-message">Your product drafts will appear here.</div></div>
+        </section>
+      </div>
+      <section class="marketplace-safety-note"><strong>Private preparation only</strong><span>Product drafts and previews stay on this device. They are not uploaded, visible to other users, or backed up to an online account. Download your original PNG files and keep a backup.</span></section>
+    </section>
     <section id="videoWorkspace" class="exchange-workspace" role="tabpanel" aria-labelledby="videoWorkspaceTab" hidden>
       <section class="exchange-intro"><div class="eyebrow"><span>✧</span> CREATE. DISPLAY. SHARE.</div><h1>Video <span>Studio.</span></h1><p class="intro-copy">Build a video showcase for your brand and bring your Pixel Dream homepage to life.</p></section>
       <div class="video-dashboard">
@@ -123,7 +147,7 @@
     </section>
     <footer><span>✦ PIXEL DREAM</span><span>Made for your screens, businesses, and ideas.</span></footer>
   </main>
-  <script src="script.js"></script><script src="exchange.js"></script><script src="studio.js"></script><script src="video.js"></script><script src="ideas.js"></script><script src="./turnstile.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script><script src="pwa.js" defer></script>
+  <script src="script.js"></script><script src="exchange.js"></script><script src="studio.js"></script><script src="marketplace.js"></script><script src="video.js"></script><script src="ideas.js"></script><script src="./turnstile.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script><script src="pwa.js" defer></script>
   <script>(()=>{const welcome=document.getElementById("pixelDreamWelcome");if(!welcome)return;window.setTimeout(()=>{welcome.classList.add("is-leaving");window.setTimeout(()=>welcome.remove(),600)},2800)})();</script>
 </body>
 </html>
