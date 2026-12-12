@@ -197,3 +197,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .marketplace-safety-note strong{color:#d8c5ff;font:600 11px "Space Grotesk",sans-serif}
 @media(max-width:800px){.marketplace-dashboard{grid-template-columns:1fr}}
 @media(max-width:480px){.marketplace-product-list{grid-template-columns:1fr 1fr}.market-product-body{padding:8px}.market-product-actions button{font-size:8px;padding:0 5px}}
+
+
+/* Welcome screen: kept in the stylesheet so the site's strict CSP can apply it. */
+    #pixelDreamWelcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 38%,#29204d 0,#111326 42%,#080a14 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+    #pixelDreamWelcome.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+    #pixelDreamWelcome .welcome-card{width:min(520px,100%);text-align:center;padding:48px 28px;border:1px solid #b99aff35;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 28px 100px #0008;animation:welcomeRise .7s ease both}
+    #pixelDreamWelcome .welcome-mark{width:72px;height:72px;margin:0 auto 22px;display:block;border-radius:20px;background:#090b16 url('./icons/pixel-dream-app.svg?v=3') center/cover no-repeat;box-shadow:0 10px 38px #a78bfa55}
+    #pixelDreamWelcome h1{margin:0;color:#fff;font:700 clamp(27px,6vw,42px) "Space Grotesk",sans-serif;letter-spacing:-1.8px}
+    #pixelDreamWelcome .welcome-tagline{margin:15px 0 26px;color:#d8c9ff;font:500 15px "DM Sans",sans-serif;letter-spacing:.2px}
+    #pixelDreamWelcome .welcome-loading{margin:0 0 12px;color:#aaa5c2;font:500 10px "DM Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+    #pixelDreamWelcome .welcome-track{height:4px;width:min(250px,80%);margin:auto;overflow:hidden;border-radius:9px;background:#ffffff20}
+    #pixelDreamWelcome .welcome-track span{display:block;width:40%;height:100%;border-radius:9px;background:linear-gradient(90deg,#a78bfa,#ec8bd8);animation:welcomeProgress 2.7s ease-in-out forwards}
+    @keyframes welcomeProgress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+    @keyframes welcomeRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){#pixelDreamWelcome,.welcome-card{animation:none!important;transition:none!important}#pixelDreamWelcome .welcome-track span{animation:none!important;width:100%}}
