@@ -103,3 +103,21 @@ The repository does **not yet demonstrate** a complete paid SaaS business: user 
 ## Decision rule
 
 Build the smallest feature that helps the chosen customer create and publish better marketing content repeatedly. Validate it with real users before adding another major product area. Protect customer data, control AI costs, and measure retention before chasing scale.
+
+
+## Digital Marketplace implementation status — 12 December 2026
+
+- Added a dedicated Marketplace workspace and private product-draft preparation tools.
+- Creators can select a saved local image, enter a title, category, description and indicative KSh price, and save a draft in the current browser.
+- Product drafts can be previewed, downloaded as PNG, and deleted without changing the original saved creation.
+- Draft metadata and images remain on the creator's device; this is not a public marketplace, account, cloud library, or cross-device sync.
+- Public catalogue, secure checkout, verified orders, customer downloads, creator balances and payouts remain disabled.
+- The existing Cloudflare Worker, OpenAI secret, Turnstile validation and existing exchange/ideas routes were not changed.
+
+### Next commercial prerequisites
+
+1. Confirm legal business identity and seller onboarding requirements.
+2. Select and verify a payment provider for Kenya and intended international markets.
+3. Define seller terms, content/licensing rules, refund/cancellation policy, fees and payout schedule.
+4. Implement authenticated accounts, server-owned product files, order ledger and idempotent signed-webhook verification.
+5. Grant file-download access only after the server verifies payment; add refunds, disputes, audit logs and rate limits.
