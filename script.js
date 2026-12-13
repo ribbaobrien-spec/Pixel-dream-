@@ -338,3 +338,18 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
   dialog?.addEventListener("click", event => { if (event.target === dialog) closeInfo(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeInfo(); });
 })();
+
+// Home advertising showcase actions.
+(() => {
+  const createTab=document.getElementById("createWorkspaceTab");
+  const openCreate=(mode) => {
+    createTab?.click();
+    if(mode==="ad") document.getElementById("adTab")?.click();
+    else if(mode==="logo") document.getElementById("logoTab")?.click();
+    else document.getElementById("wallpaperTab")?.click();
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  document.getElementById("homeCreateButton")?.addEventListener("click",()=>openCreate("wallpaper"));
+  document.getElementById("homeExploreButton")?.addEventListener("click",()=>openCreate("wallpaper"));
+  document.querySelectorAll("[data-home-mode]").forEach(button=>button.addEventListener("click",()=>openCreate(button.dataset.homeMode)));
+})();
