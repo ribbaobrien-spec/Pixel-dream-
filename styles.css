@@ -261,3 +261,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:800px){
   .sidebar-collapse{display:none}
 }
+
+
+/* Complete ChatGPT-inspired sidebar navigation */
+.sidebar{width:272px;padding:22px 16px 18px;gap:15px}
+.sidebar-brand{padding:4px 9px 20px}
+.sidebar .workspace-switch{gap:5px}
+.sidebar .workspace-tab{display:flex;align-items:center;gap:13px;min-height:43px;padding:0 13px;text-align:left;font-size:12px;font-weight:500}
+.sidebar .workspace-tab .nav-icon,.sidebar-utility .nav-icon{display:inline-flex;width:20px;flex:0 0 20px;align-items:center;justify-content:center;color:#b7a5f6;font-size:17px}
+.sidebar .workspace-tab[aria-selected="true"] .nav-icon{color:#fff}
+.sidebar .workspace-tab>span:last-child{min-width:0}
+.sidebar .sidebar-library-caption{margin-top:5px}
+.sidebar-secondary{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sidebar .nav-chevron{margin-left:auto;color:#9e94bd}
+.sidebar-bottom{margin-top:auto;display:grid;gap:13px}
+.sidebar-promo{padding:14px;border:1px solid #a78bfa35;border-radius:14px;background:linear-gradient(145deg,#8b5cf61c,#2563eb12)}
+.sidebar-promo .promo-spark{display:block;margin-bottom:8px;color:#d4bfff;font-size:18px}
+.sidebar-promo strong,.sidebar-promo small{display:block}
+.sidebar-promo strong{font:600 11px "Space Grotesk",sans-serif;color:#f1edff}
+.sidebar-promo small{margin-top:5px;color:#a8a2bd;font-size:9px;line-height:1.5}
+.sidebar-promo button{width:100%;margin-top:11px;padding:8px 9px;border:1px solid #a78bfa4a;border-radius:8px;background:#a78bfa18;color:#e6dcff;text-align:left;font:600 10px "DM Sans",sans-serif;cursor:pointer}
+.sidebar-promo button span{float:right}
+.sidebar-utility{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.sidebar-utility button{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#bcb7cf;text-align:left;font:500 10px "DM Sans",sans-serif;cursor:pointer}
+.sidebar-utility button:hover{background:#ffffff0b;border-color:var(--line);color:#fff}
+.layout{width:min(1100px,calc(100% - 324px));margin-left:calc(272px + max(28px,4vw))}
+.topbar{margin-left:272px}
+.sidebar-info-dialog{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:20px;background:#03040bc9;backdrop-filter:blur(8px)}
+.sidebar-info-dialog[hidden]{display:none}
+.sidebar-info-card{position:relative;width:min(420px,100%);padding:28px;border:1px solid #b9a2ff38;border-radius:20px;background:#111329;box-shadow:0 25px 90px #0009}
+.sidebar-info-card h2{margin:12px 0;font:600 25px "Space Grotesk",sans-serif}
+.sidebar-info-card p{color:#b9b5cc;font-size:13px;line-height:1.7}
+.sidebar-info-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;color:#fff;font-size:22px;cursor:pointer}
+.sidebar-info-card .generate-btn{width:100%;margin-top:12px}
+@media(min-width:801px){body.sidebar-collapsed .sidebar{width:78px}body.sidebar-collapsed .sidebar-promo,body.sidebar-collapsed .sidebar-library-caption,body.sidebar-collapsed .sidebar-utility,body.sidebar-collapsed .sidebar .workspace-tab>span:not(.nav-icon){display:none}body.sidebar-collapsed .sidebar .workspace-tab{justify-content:center}body.sidebar-collapsed .layout{margin-left:calc(78px + max(28px,4vw))}body.sidebar-collapsed .topbar{margin-left:78px}}
+@media(max-width:800px){.sidebar{width:min(300px,86vw)}.layout{width:min(600px,92vw);margin:0 auto}.topbar{margin-left:0}}
