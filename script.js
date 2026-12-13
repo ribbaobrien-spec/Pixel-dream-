@@ -266,3 +266,25 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
   const initialTab = requestedTab || tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
   activateWorkspace(initialTab, { updateHash: false });
 })();
+
+
+// Responsive sidebar drawer for phones and tablets.
+(() => {
+  const toggle = document.getElementById("menuToggle");
+  const backdrop = document.getElementById("sidebarBackdrop");
+  const sidebar = document.getElementById("pixelDreamSidebar");
+  if (!toggle || !backdrop || !sidebar) return;
+  const close = () => {
+    document.body.classList.remove("sidebar-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  };
+  toggle.addEventListener("click", () => {
+    const open = document.body.classList.toggle("sidebar-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  backdrop.addEventListener("click", close);
+  sidebar.querySelectorAll(".workspace-tab").forEach(tab => tab.addEventListener("click", close));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+})();
