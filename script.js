@@ -303,3 +303,38 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
     if (label) label.textContent = collapsed ? "Expand menu" : "Collapse menu";
   });
 })();
+
+
+// Sidebar destinations and utility panels.
+(() => {
+  const sidebar = document.getElementById("pixelDreamSidebar");
+  const dialog = document.getElementById("sidebarInfoDialog");
+  const title = document.getElementById("sidebarInfoTitle");
+  const copy = document.getElementById("sidebarInfoText");
+  const closeDrawer = () => {
+    document.body.classList.remove("sidebar-open");
+    const toggle = document.getElementById("menuToggle");
+    if (toggle) { toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open navigation"); }
+  };
+  const info = {
+    settings: ["Settings","Pixel Dream settings will appear here as account, display and privacy controls are introduced. Your secure image-generation connection remains on the Cloudflare Worker."],
+    help: ["Help","Use Create to generate wallpapers, logos and campaign visuals. Company Exchange is for business swap offers. Ideas & Chat is for sharing feedback. My Studio, Video Studio and Marketplace contain your creative workspace tools."],
+    about: ["About Pixel Dream","Pixel Dream is an AI creative studio for making visual ideas, exploring business opportunities and building a creative community. Your satisfaction, our honor."]
+  };
+  sidebar?.querySelectorAll("[data-open-tab]").forEach(button => button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.openTab);
+    if (target) target.click();
+    closeDrawer();
+  }));
+  sidebar?.querySelectorAll("[data-info]").forEach(button => button.addEventListener("click", () => {
+    const item = info[button.dataset.info];
+    if (!item || !dialog) return;
+    title.textContent = item[0]; copy.textContent = item[1]; dialog.hidden = false;
+    document.getElementById("sidebarInfoClose")?.focus();
+  }));
+  const closeInfo = () => { if (dialog) dialog.hidden = true; };
+  document.getElementById("sidebarInfoClose")?.addEventListener("click", closeInfo);
+  document.getElementById("sidebarInfoDone")?.addEventListener("click", closeInfo);
+  dialog?.addEventListener("click", event => { if (event.target === dialog) closeInfo(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeInfo(); });
+})();

@@ -41,13 +41,32 @@
   <aside class="sidebar" id="pixelDreamSidebar" aria-label="Pixel Dream navigation">
     <a class="sidebar-brand" href="#" aria-label="Pixel Dream home"><span class="brand-mark" aria-hidden="true"></span><span>pixel<span class="brand-light">dream</span><small>Your satisfaction, our honor.</small></span></a>
     <button id="sidebarCollapse" class="sidebar-collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span aria-hidden="true">‹</span><span class="collapse-label">Collapse menu</span></button>
-    <div class="sidebar-caption">WORKSPACE</div>
+    <div class="sidebar-caption">MENU</div>
     <div class="workspace-switch" role="tablist" aria-label="Choose a Pixel Dream area">
-      <button id="createWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="createWorkspace">✦ &nbsp;Create</button>
-      <button id="exchangeWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="exchangeWorkspace">⇄ &nbsp;Company exchange</button>
-      <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace">✉ &nbsp;Ideas &amp; chat</button><button id="studioWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="studioWorkspace">▦ &nbsp;My Studio</button><button id="videoWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="videoWorkspace">▶ &nbsp;Video Studio</button><button id="marketplaceWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="marketplaceWorkspace">▧ &nbsp;Marketplace</button>
+      <button class="sidebar-home-link" type="button" data-open-tab="createWorkspaceTab" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button id="createWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="createWorkspace"><span class="nav-icon">✦</span><span>Create</span></button>
+      <button id="exchangeWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="exchangeWorkspace"><span class="nav-icon">⇄</span><span>Company Exchange</span></button>
+      <button id="ideasWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="ideasWorkspace"><span class="nav-icon">✎</span><span>Ideas &amp; Chat</span></button>
+      <button id="studioWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="studioWorkspace"><span class="nav-icon">▦</span><span>Charts</span></button>
+    </div>
+    <div class="sidebar-caption sidebar-library-caption">YOUR SPACE</div>
+    <div class="workspace-switch sidebar-secondary">
+      <button id="videoWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="videoWorkspace"><span class="nav-icon">▶</span><span>Video Studio</span></button>
+      <button id="marketplaceWorkspaceTab" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="marketplaceWorkspace"><span class="nav-icon">▧</span><span>Marketplace</span></button>
+      <button class="workspace-tab" type="button" data-open-tab="marketplaceWorkspaceTab"><span class="nav-icon">✧</span><span>Premium Pro</span><span class="nav-chevron">↗</span></button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-promo"><span class="promo-spark">✦</span><strong>Make more with Pixel Dream</strong><small>Explore tools and creative possibilities.</small><button type="button" data-open-tab="marketplaceWorkspaceTab">Explore marketplace <span>→</span></button></div>
+      <div class="sidebar-utility">
+        <button type="button" data-info="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <button type="button" data-info="help"><span class="nav-icon">?</span><span>Help</span></button>
+        <button type="button" data-info="about"><span class="nav-icon">ⓘ</span><span>About</span></button>
+      </div>
     </div>
   </aside>
+  <section id="sidebarInfoDialog" class="sidebar-info-dialog" role="dialog" aria-modal="true" aria-labelledby="sidebarInfoTitle" hidden>
+    <div class="sidebar-info-card"><button id="sidebarInfoClose" class="sidebar-info-close" type="button" aria-label="Close">×</button><div class="eyebrow">PIXEL DREAM</div><h2 id="sidebarInfoTitle">About Pixel Dream</h2><p id="sidebarInfoText">Your AI creative studio for wallpapers, brand ideas and digital creativity.</p><button id="sidebarInfoDone" class="generate-btn" type="button">Got it</button></div>
+  </section>
   <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
   <main class="layout">
     <div id="createWorkspace" role="tabpanel" aria-labelledby="createWorkspaceTab">
