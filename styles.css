@@ -239,3 +239,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .layout{width:min(600px,92vw);margin:0 auto}
 }
 @media(max-width:480px){.topbar{height:65px;padding:0 14px;gap:10px}.topbar .brand{font-size:18px}.topbar .github-link{display:none}.menu-toggle{min-width:38px;min-height:38px}}
+
+
+/* Desktop sidebar collapse: preserve the existing dark violet studio theme. */
+.sidebar-collapse{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff06;color:#bdb5d8;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+.sidebar-collapse:hover{background:#ffffff10;color:#fff}
+.sidebar-collapse>span:first-child{font-size:20px;line-height:1}
+@media(min-width:801px){
+  body.sidebar-collapsed .sidebar{width:78px;padding-left:12px;padding-right:12px}
+  body.sidebar-collapsed .sidebar-brand{justify-content:center;padding-left:0;padding-right:0}
+  body.sidebar-collapsed .sidebar-brand>span:not(.brand-mark),
+  body.sidebar-collapsed .sidebar-caption,
+  body.sidebar-collapsed .collapse-label{display:none}
+  body.sidebar-collapsed .sidebar-collapse{justify-content:center;padding:0}
+  body.sidebar-collapsed .sidebar-collapse>span:first-child{transform:rotate(180deg)}
+  body.sidebar-collapsed .sidebar .workspace-tab{padding:0;text-align:center;font-size:0}
+  body.sidebar-collapsed .sidebar .workspace-tab::first-letter{font-size:17px}
+  body.sidebar-collapsed .layout{width:min(1280px,calc(100% - 130px));margin-left:calc(78px + max(28px,4vw))}
+  body.sidebar-collapsed .topbar{margin-left:78px}
+}
+@media(max-width:800px){
+  .sidebar-collapse{display:none}
+}
