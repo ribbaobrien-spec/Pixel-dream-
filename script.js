@@ -288,3 +288,18 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
   sidebar.querySelectorAll(".workspace-tab").forEach(tab => tab.addEventListener("click", close));
   document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
 })();
+
+
+// Desktop sidebar collapse control. Mobile continues to use the slide-in drawer.
+(() => {
+  const button = document.getElementById("sidebarCollapse");
+  if (!button) return;
+  button.addEventListener("click", () => {
+    const collapsed = document.body.classList.toggle("sidebar-collapsed");
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    button.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    const label = button.querySelector(".collapse-label");
+    if (label) label.textContent = collapsed ? "Expand menu" : "Collapse menu";
+  });
+})();
