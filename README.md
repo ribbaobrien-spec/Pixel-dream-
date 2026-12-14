@@ -50,7 +50,7 @@ The Create workspace includes a marketing creative mode for generating campaign 
 
 ## Pixel Dream Studio v2 upgrade
 
-The `My Studio` workspace adds a creator display name stored locally in the current browser and a private creation library backed by IndexedDB. Newly generated PNG images are saved on the same device/browser, with download and delete controls. This is not cloud backup, cross-device sync, or a user authentication system. Users should download important work.
+The `My Library` workspace stores generated creations in IndexedDB on the current device/browser. It supports search, type filters, sorting, favourites, renaming, download and delete. This is private device storage, not cloud backup, cross-device sync, or a user authentication system. Users should download important work.
 
 ### Current product areas
 
