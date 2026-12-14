@@ -346,3 +346,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .personal-wallpaper-divider:before,.personal-wallpaper-divider:after{content:"";height:1px;flex:1;background:rgba(180,170,255,.15)}
 #resultImage{max-width:100%}
 @media(max-width:480px){.personal-wallpaper-tool{padding:14px}.personal-photo-options{grid-template-columns:1fr}}
+
+/* Touch-friendly logo drawing studio */
+.logo-draw-tool{margin-top:22px;padding:17px;border:1px solid rgba(180,170,255,.22);border-radius:15px;background:linear-gradient(145deg,rgba(137,104,220,.12),rgba(26,28,54,.5))}
+.logo-draw-heading h3{margin:0 0 5px;font:600 15px "Space Grotesk",sans-serif}.logo-draw-heading p{margin:0;color:#a7a8bd;font-size:11px;line-height:1.5}
+.logo-draw-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}.logo-draw-controls label,.logo-text-controls label{margin:0;font-size:9px;letter-spacing:1px;color:#aaa4c0}
+.logo-draw-controls input[type=color]{width:36px;height:34px;padding:2px;border:1px solid #ffffff30;border-radius:8px;background:#17182c}
+.logo-draw-controls input[type=range]{width:90px;accent-color:#a78bfa}
+.logo-draw-controls button,.logo-text-controls button{padding:9px 12px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff0c;color:#f4efff;font-size:10px;cursor:pointer}
+.logo-draw-controls button[aria-pressed=true]{background:#a78bfa35;border-color:#a78bfa}
+#logoDrawCanvas{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #ffffff35;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.logo-text-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;margin-top:13px}
+.logo-text-controls input{min-width:0;width:100%;padding:10px;border:1px solid #ffffff25;border-radius:8px;background:#101124;color:#fff;font-size:11px}
+.logo-draw-tool .generate-btn{width:100%;margin-top:8px}
+@media(max-width:420px){.logo-draw-tool{padding:12px}.logo-draw-controls{gap:7px}.logo-text-controls{grid-template-columns:1fr auto}.logo-text-controls label{grid-column:1/-1}}
