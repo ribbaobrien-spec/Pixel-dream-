@@ -383,3 +383,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .creation-card-actions button[data-rename]{flex-basis:100%}
 @media(max-width:650px){.library-toolbar{grid-template-columns:1fr 1fr}.library-toolbar .field:first-child{grid-column:1/-1}}
 @media(max-width:420px){.library-toolbar{grid-template-columns:1fr}.library-toolbar .field:first-child{grid-column:auto}}
+
+/* Advanced wallpaper prompt controls */
+.wallpaper-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.wallpaper-prompt-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.wallpaper-prompt-tools .chip{color:#e1d5ff;border-color:#a78bfa55}
+#wallpaperPromptHint{letter-spacing:.2px;line-height:1.5}
+@media(max-width:600px){.wallpaper-controls-grid{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:380px){.wallpaper-controls-grid{grid-template-columns:1fr}}
