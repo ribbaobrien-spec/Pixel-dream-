@@ -360,3 +360,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .logo-text-controls input{min-width:0;width:100%;padding:10px;border:1px solid #ffffff25;border-radius:8px;background:#101124;color:#fff;font-size:11px}
 .logo-draw-tool .generate-btn{width:100%;margin-top:8px}
 @media(max-width:420px){.logo-draw-tool{padding:12px}.logo-draw-controls{gap:7px}.logo-text-controls{grid-template-columns:1fr auto}.logo-text-controls label{grid-column:1/-1}}
+
+
+/* Home image collections: four clear creative themes */
+.home-ad-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.home-ad-card,.home-ad-card-tall{grid-column:auto;grid-row:auto;min-height:285px}
+.home-ad-card-overlay{padding:17px}
+.home-ad-card-overlay>span{display:block;line-height:1.5;letter-spacing:1.1px}
+.home-ad-card-overlay h3{font-size:clamp(15px,1.35vw,19px);line-height:1.25;overflow-wrap:anywhere}
+.home-ad-card-overlay button{font-size:10px}
+@media(max-width:1000px){.home-ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-ad-card,.home-ad-card-tall{min-height:270px}}
+@media(max-width:420px){.home-ad-grid{grid-template-columns:1fr}.home-ad-card,.home-ad-card-tall{min-height:250px}}
