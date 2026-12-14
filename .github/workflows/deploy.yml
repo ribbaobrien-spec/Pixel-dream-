@@ -27,6 +27,9 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Keep exactly one Pages artifact upload in each fresh workflow run.
+      # If deployment fails after upload, start a fresh run rather than retrying
+      # the upload step in the same run (which can create duplicate artifacts).
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
