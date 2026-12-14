@@ -51,7 +51,7 @@ document.getElementById("polishWallpaperPrompt")?.addEventListener("click", () =
     promptInput.focus();
     return;
   }
-  const polished = original.replace(/\\s+/g, " ").replace(/[.!?]*$/, "");
+  const polished = original.replace(/\s+/g, " ").replace(/[.!?]*$/, "");
   promptInput.value = polished + ", clear focal subject, thoughtful background details, balanced visual hierarchy, refined lighting, crisp textures and a polished finish";
   promptInput.value = promptInput.value.slice(0, 500);
   document.getElementById("wallpaperPromptHint").textContent = "Prompt polished locally — review or edit it before generating.";
