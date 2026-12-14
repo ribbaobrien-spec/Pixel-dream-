@@ -215,6 +215,30 @@ newTabButton.addEventListener("click", () => {
   if (currentImageUrl) window.open(currentImageUrl, "_blank", "noopener");
 });
 
+// Touch-friendly logo drawing studio. Canvas export is local and does not call the AI service.
+(() => {
+  const canvas=document.getElementById("logoDrawCanvas");
+  const color=document.getElementById("logoDrawColor");
+  const size=document.getElementById("logoDrawSize");
+  const eraser=document.getElementById("logoEraser");
+  const status=document.getElementById("logoDrawStatus");
+  const save=document.getElementById("logoSaveDrawing");
+  if(!canvas||!color||!size||!eraser||!status||!save)return;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  let drawing=false,erase=false,hasMarks=false,last=null;
+  const point=e=>{const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
+  const down=e=>{e.preventDefault();drawing=true;last=point(e);canvas.setPointerCapture?.(e.pointerId);ctx.beginPath();ctx.arc(last.x,last.y,Math.max(1,Number(size.value)*canvas.width/canvas.clientWidth/2),0,Math.PI*2);ctx.fillStyle=erase?"#ffffff":color.value;ctx.fill();hasMarks=true;};
+  const move=e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=erase?"#ffffff":color.value;ctx.lineWidth=Number(size.value)*canvas.width/canvas.clientWidth;ctx.stroke();last=p;hasMarks=true;};
+  const up=()=>{drawing=false;last=null;};
+  canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("lostpointercapture",up);
+  eraser.addEventListener("click",()=>{erase=!erase;eraser.setAttribute("aria-pressed",String(erase));eraser.textContent=erase?"Eraser on":"Eraser";});
+  document.getElementById("logoClear")?.addEventListener("click",()=>{ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);hasMarks=false;status.textContent="Canvas cleared. Start a fresh logo.";});
+  document.getElementById("logoAddText")?.addEventListener("click",()=>{const value=document.getElementById("logoDrawText").value.trim();if(!value){status.textContent="Type a brand name first.";return;}ctx.save();ctx.fillStyle=color.value;ctx.font="bold 76px Arial, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(value,canvas.width/2,canvas.height/2,canvas.width-100);ctx.restore();hasMarks=true;status.textContent="Text added to your logo. You can keep drawing.";});
+  save.addEventListener("click",()=>{if(!hasMarks){status.textContent="Draw something or add text before saving.";return;}canvas.toBlob(blob=>{if(!blob){status.textContent="Could not export the drawing. Please try again.";return;}if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(blob);currentImageUrl=currentObjectUrl;activeMode="logo";resultImage.src=currentObjectUrl;resultImage.alt="Your hand-drawn logo";resultImage.style.objectFit="contain";resultImage.hidden=false;emptyPreview.hidden=true;downloadButton.disabled=false;newTabButton.disabled=false;downloadButton.textContent="↓ Download logo";setStatus("Your hand-drawn logo is ready to download.");status.textContent="Logo saved as a PNG preview. It is also added to My Studio on this device.";window.pixelDreamStudio?.saveCreation({blob,prompt:"Hand-drawn logo",mode:"logo",size:"1200x800"});},"image/png");});
+})();
+
 // Personal photo wallpaper: local-only processing, preview, fit control and download.
 (() => {
   const input = document.getElementById("personalPhotoInput");
