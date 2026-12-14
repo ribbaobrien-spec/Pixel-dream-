@@ -1,9 +1,10 @@
-const CACHE_NAME = "pixel-dream-shell-v17";
+const CACHE_NAME = "pixel-dream-shell-v18";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
+  "./image-editor.js",
   "./studio.js",
   "./marketplace.js",
   "./video.js",
