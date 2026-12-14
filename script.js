@@ -1,6 +1,8 @@
 const promptInput = document.getElementById("prompt");
 const styleSelect = document.getElementById("style");
 const sizeSelect = document.getElementById("size");
+const wallpaperMood = document.getElementById("wallpaperMood");
+const wallpaperComposition = document.getElementById("wallpaperComposition");
 const generateButton = document.getElementById("generate");
 const resultImage = document.getElementById("resultImage");
 const emptyPreview = document.getElementById("emptyPreview");
@@ -35,11 +37,25 @@ const dimensions = {
   square: "1024x1024"
 };
 
-document.querySelectorAll(".chip").forEach((chip) => {
+document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {
   chip.addEventListener("click", () => {
     promptInput.value = chip.dataset.prompt;
     promptInput.focus();
   });
+});
+
+document.getElementById("polishWallpaperPrompt")?.addEventListener("click", () => {
+  const original = promptInput.value.trim();
+  if (!original) {
+    setStatus("Write your wallpaper idea first, then polish it.", true);
+    promptInput.focus();
+    return;
+  }
+  const polished = original.replace(/\\s+/g, " ").replace(/[.!?]*$/, "");
+  promptInput.value = polished + ", clear focal subject, thoughtful background details, balanced visual hierarchy, refined lighting, crisp textures and a polished finish";
+  promptInput.value = promptInput.value.slice(0, 500);
+  document.getElementById("wallpaperPromptHint").textContent = "Prompt polished locally — review or edit it before generating.";
+  promptInput.focus();
 });
 
 function setStatus(message, isError = false) {
@@ -150,7 +166,10 @@ generateButton.addEventListener("click", async () => {
       promptInput.focus();
       return;
     }
-    fullPrompt = `${prompt}, ${styleSelect.value}, beautiful wallpaper composition, high quality, no text, no watermark`;
+    const mood = wallpaperMood?.value || "balanced and atmospheric";
+    const composition = wallpaperComposition?.value || "balanced wallpaper composition";
+    const screen = sizeSelect.value === "desktop" ? "landscape desktop wallpaper" : sizeSelect.value === "square" ? "square wallpaper" : sizeSelect.value === "tablet" ? "portrait tablet wallpaper" : "portrait phone wallpaper";
+    fullPrompt = `${prompt.slice(0, 430)}, ${styleSelect.value}, ${mood} mood, ${composition}, designed as a ${screen}, high quality, no text, no watermark`;
     imageSize = dimensions[sizeSelect.value];
   }
 
