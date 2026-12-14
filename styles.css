@@ -329,3 +329,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .home-bottom-promo .generate-btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-width:320px;min-height:54px;margin:0;padding:0 18px;white-space:normal;text-align:center;float:none}
 @media(max-width:800px){.home-bottom-promo{grid-template-columns:minmax(0,1fr);gap:16px}.home-bottom-promo .generate-btn{width:100%;max-width:none}}
 @media(max-width:420px){.home-bottom-promo{padding:20px}.home-bottom-promo h2{font-size:22px}}
+
+/* Personal photo wallpaper tool */
+.personal-wallpaper-tool{margin:0 0 22px;padding:17px;border:1px solid rgba(180,170,255,.2);border-radius:15px;background:linear-gradient(135deg,rgba(137,104,220,.12),rgba(236,139,216,.06))}
+.personal-wallpaper-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.personal-wallpaper-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#a78bfa22;color:#c7b5ff;font-size:22px}
+.personal-wallpaper-heading h3{margin:0 0 4px;font:600 14px "Space Grotesk",sans-serif}
+.personal-wallpaper-heading p,.personal-photo-note{margin:0;color:#a7a8bd;font-size:11px;line-height:1.5}
+.personal-photo-button{display:flex;align-items:center;justify-content:center;min-height:43px;padding:11px 14px;border:1px solid #a78bfa77;border-radius:10px;background:#a78bfa18;color:#eee8ff;font-size:11px;letter-spacing:.2px;text-align:center;cursor:pointer}
+.personal-photo-button:hover{background:#a78bfa2b}
+.personal-photo-options{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;margin-top:13px}
+.personal-photo-options label{margin:0}
+.personal-photo-options select{padding:10px;font-size:11px}
+.personal-photo-note{margin-top:10px}
+.personal-wallpaper-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#8886a4;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.personal-wallpaper-divider:before,.personal-wallpaper-divider:after{content:"";height:1px;flex:1;background:rgba(180,170,255,.15)}
+#resultImage{max-width:100%}
+@media(max-width:480px){.personal-wallpaper-tool{padding:14px}.personal-photo-options{grid-template-columns:1fr}}
