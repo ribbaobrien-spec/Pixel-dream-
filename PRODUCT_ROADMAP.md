@@ -1,123 +1,108 @@
-# Pixel Dream — Million-Dollar Product Roadmap
+# Pixel Dream — AI Wallpaper & Logo Studio
 
-_Last updated: 2 December 2026_
+A responsive browser-based AI creation studio with a company swap board. Create wallpapers, business logo ideas, and marketing campaign visuals, or post items and services your company can trade for something it needs.
 
-## The ambition
+## Live site
 
-Build Pixel Dream into a global AI creative business. A million-dollar outcome is an ambition, not a guarantee. The route is to solve a repeated, valuable problem for a clearly defined customer, earn recurring revenue, and expand only after customers are returning and paying.
+[Open Pixel Dream](https://ribbaobrien-spec.github.io/Pixel-dream-/)
 
-## Product strategy: start with one strong wedge
+The site is a static GitHub Pages app. It needs no build step.
 
-**Positioning:** Pixel Dream is an AI content studio for small businesses, creators, and online sellers.
+## Security and privacy
 
-Do not try to launch an entire "AI universe" at once. Win one recurring use case first:
+The app keeps the OpenAI API key in Cloudflare Worker secrets and validates server-side request sizes and fields. The company exchange is public: a poster's business contact email is shown to visitors after they check the consent box. Do not post an address that should remain private.
 
-> Turn a business idea, product photo, or short brief into a consistent set of ready-to-publish brand and marketing visuals.
+Image creation and new swap offers require a Cloudflare Turnstile check validated by the Worker. This helps reduce automated abuse, but does not guarantee that every request is from a person. The image-generation endpoint can incur OpenAI charges, so set a hard spending limit or billing alert on the OpenAI account.
 
-### Initial paid workflow
+## Image generation and API key security
 
-1. Choose a business type and enter the business name, audience, and campaign goal.
-2. Generate a logo direction and a small brand kit (colours, typography suggestions, visual style).
-3. Create social posts, promotional graphics, product backgrounds, and campaign variations that follow that style.
-4. Download assets in useful formats and sizes.
-5. Reuse the saved brand profile for the next campaign.
+The browser sends image requests to the Cloudflare Worker at:
 
-The current wallpaper and logo generator can remain as the entry point. The company exchange and public idea board are secondary experiments; do not let them distract from proving demand for the core paid studio.
+`https://hello-world-curly-water-4b09.ribbaobrien.workers.dev/generate`
 
-## Who to serve first
+The Worker calls OpenAI using the `OPENAI_API_KEY` secret configured in Cloudflare. The API key must stay in the Worker secret store; never put it in browser code, HTML, or this repository. Wallpaper and logo image generation require an OpenAI API account with image generation access and may incur API charges. The company exchange stores public swap listings in Cloudflare KV. Business contact emails appear on public offers only after the poster agrees.
 
-Start with one reachable segment in Kenya—small retailers, beauty businesses, restaurants, online sellers, and solo creators. Interview 15–20 potential customers before building the full workflow. Find out what they currently pay for design, how often they need content, what slows them down, and what result they would pay to get faster.
+The Worker accepts requests only from the Pixel Dream GitHub Pages origin and validates Turnstile tokens server-side for image generation and new swap offers. Cloudflare Worker settings need the `TURNSTILE_SECRET` secret as well as the existing `OPENAI_API_KEY`. If you move the site to a custom domain, update the Worker’s allowed origin and the Turnstile widget hostname too. The company exchange also needs a Cloudflare KV binding named `TRADE_LISTINGS` connected to the `pixel-dream-trades` namespace.
 
-After the workflow is useful and retention is demonstrated locally, adapt onboarding, payment methods, support, and templates for international customers.
+## Install Pixel Dream as a phone app
 
-## Monetisation to test
+On Android, open the live site in Chrome and tap **Install app** when it appears, or choose **Install app** / **Add to Home screen** from Chrome’s menu.
 
-These are experiments, not validated prices:
+On iPhone or iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**.
 
-| Plan | Test price | Intended customer |
-|---|---:|---|
-| Free | KSh 0 | Limited trial credits; watermarked previews |
-| Starter | KSh 999/month | Solo creator or small business |
-| Pro | KSh 2,499/month | Frequent business content creation |
-| Studio | KSh 6,999/month | Small teams and agencies |
+After the first visit, the studio shell can open offline. Image generation still needs an internet connection.
 
-Also test one-off credit packs for customers who do not want a subscription. Set generation limits and show credit costs before each paid action. Never promise unlimited generations until unit economics prove it is sustainable.
+## Deploy the static site
 
-## What the product needs, in order
+GitHub Pages serves the root of the `main` branch. Commits to `main` publish automatically.
 
-### Phase 1 — Make the current product reliable
-- Test wallpaper and logo generation end to end on mobile and desktop.
-- Confirm Cloudflare Worker routes, Turnstile verification, KV storage, and error handling.
-- Add request throttling, per-user usage limits, and clear generation-cost controls.
-- Keep all provider API keys in server-side secrets; never expose them in browser code.
-- Add privacy, terms, support, and clear consent around public exchange listings.
-- Track failures and latency without logging prompts or personal data unnecessarily.
+## Configure the Worker
 
-### Phase 2 — Build the paid core
-- Add secure accounts and user-owned saved projects.
-- Add brand profiles and reusable visual styles.
-- Add social post and campaign templates for the first customer segment.
-- Add a credit ledger enforced on the server, not just in the browser.
-- Integrate a payment provider after checking its current Kenya and international support, fees, refunds, and webhook security.
-- Add receipts, billing history, cancellation, and support flows.
+In Cloudflare, open the `hello-world-curly-water-4b09` Worker, then go to **Settings → Variables and Secrets**. Add `OPENAI_API_KEY` as a **Secret** and save. Do not add it as a public variable or commit it to GitHub.
 
-### Phase 3 — Prove retention
-- Recruit 20–30 pilot businesses.
-- Watch users complete real campaigns; fix the steps where they get stuck.
-- Measure weekly active paying customers, repeat generations, conversion, churn, support burden, and gross margin per generation.
-- Do not scale paid advertising until customers return and contribution margin is positive.
-
-### Phase 4 — Expand the studio
-Only after the core product retains paying users, consider product photography tools, short-form video, ad variations, team workspaces, agency plans, and an API.
-
-## Revenue mathematics
-
-A million dollars in annual recurring revenue means roughly $83,333 in monthly recurring revenue. Illustrative customer counts:
-
-- At $10/month: about 8,334 paying customers.
-- At $25/month: about 3,334 paying customers.
-- At $50/month: about 1,667 paying customers.
-
-These are revenue arithmetic, not forecasts. Actual outcomes depend on acquisition, retention, pricing, payment fees, inference costs, taxes, and support.
-
-## First 30 days
-
-1. Interview 15–20 target customers and choose one initial segment.
-2. Test the existing generation workflow and document every failure.
-3. Build a clickable prototype of the brand-kit-to-social-campaign workflow.
-4. Recruit 10 pilot users and observe them using it.
-5. Ask for payment only after the product delivers a result they value; record objections and willingness to pay.
-6. Decide whether to build accounts, credits, and payments based on pilot evidence.
-
-## Current repository baseline
-
-The existing repository is a static GitHub Pages app with:
-- Browser-based wallpaper and business-logo generation.
-- A Cloudflare Worker that calls the image-generation API using a server-side secret.
-- Cloudflare Turnstile checks for protected actions.
-- A Cloudflare KV-backed company exchange and public ideas board.
-- A progressive web app shell.
-
-The repository does **not yet demonstrate** a complete paid SaaS business: user accounts, subscription billing, server-enforced credit balances, saved private brand projects, and business analytics need to be designed and tested.
-
-## Decision rule
-
-Build the smallest feature that helps the chosen customer create and publish better marketing content repeatedly. Validate it with real users before adding another major product area. Protect customer data, control AI costs, and measure retention before chasing scale.
+The Worker source is in `worker.js`. Deploy that file to the Worker service after changing its code.
 
 
-## Digital Marketplace implementation status — 12 December 2026
+## Marketing creative studio
 
-- Added a dedicated Marketplace workspace and private product-draft preparation tools.
-- Creators can select a saved local image, enter a title, category, description and indicative KSh price, and save a draft in the current browser.
-- Product drafts can be previewed, downloaded as PNG, and deleted without changing the original saved creation.
-- Draft metadata and images remain on the creator's device; this is not a public marketplace, account, cloud library, or cross-device sync.
-- Public catalogue, secure checkout, verified orders, customer downloads, creator balances and payouts remain disabled.
-- The existing Cloudflare Worker, OpenAI secret, Turnstile validation and existing exchange/ideas routes were not changed.
+The Create workspace includes a marketing creative mode for generating campaign visual concepts. Enter a brand name, product or service, audience, optional offer, format, and visual direction. It uses the existing `/generate` Cloudflare Worker endpoint and existing Turnstile protection; it does not require a new API key or expose provider credentials. Review generated text and claims before publishing, because image models may render lettering imperfectly.
 
-### Next commercial prerequisites
 
-1. Confirm legal business identity and seller onboarding requirements.
-2. Select and verify a payment provider for Kenya and intended international markets.
-3. Define seller terms, content/licensing rules, refund/cancellation policy, fees and payout schedule.
-4. Implement authenticated accounts, server-owned product files, order ledger and idempotent signed-webhook verification.
-5. Grant file-download access only after the server verifies payment; add refunds, disputes, audit logs and rate limits.
+## Pixel Dream Studio v2 upgrade
+
+The `My Studio` workspace adds a creator display name stored locally in the current browser and a private creation library backed by IndexedDB. Newly generated PNG images are saved on the same device/browser, with download and delete controls. This is not cloud backup, cross-device sync, or a user authentication system. Users should download important work.
+
+### Current product areas
+
+- **Creative studio:** wallpaper, logo, and campaign visual generation continue to use the existing Cloudflare Worker `/generate` endpoint. The OpenAI key remains a Worker secret; browser code does not contain it.
+- **Creator library:** local IndexedDB storage, download, and delete. No account or server-side image storage is introduced.
+- **Company exchange and community:** existing Worker-backed public swap and ideas endpoints remain unchanged.
+- **Digital marketplace:** product preparation is available through saved assets. Public product listings, paid downloads, checkout, creator payouts, and subscription billing are not active in this release.
+- **Accounts and payments:** a real multi-device account system and billing require trusted identity and payment providers, server-side webhook verification, order records, access control, privacy/terms/refund policies, and business verification. Do not collect card or mobile-money credentials in this static site.
+
+### Before enabling commercial checkout
+
+Choose a supported payment provider for the countries you will serve (for example, a Kenya-capable provider for M-Pesa/card payments and a separate international card option if needed). Configure credentials as Cloudflare Worker secrets, verify payment webhooks server-side, create orders only after verified payment, and grant download/subscription entitlements from the server. Never trust a browser success message as proof of payment. Add rate limits, spending limits, refund handling, customer support contact, and clear pricing before launch.
+
+### Deployment
+
+This remains a static GitHub Pages application with no build step. The service worker cache was bumped so returning visitors receive the new `studio.js` asset. Commits merged into `main` publish through GitHub Pages automatically. The existing Cloudflare Worker source and bindings are intentionally unchanged by this front-end upgrade.
+
+
+## Digital Marketplace preparation workspace
+
+The Digital Marketplace workspace lets a creator choose an image already saved in My Studio and prepare a private product draft with a title, category, description, and indicative KSh price. Draft metadata is stored in this browser's local storage and image previews use the existing device-local IndexedDB library. Drafts are not uploaded, public, searchable by other users, or backed up to an account. Download and back up original PNG assets.
+
+**Commercial features are intentionally inactive:** there is no public product catalogue, customer checkout, payment collection, automated file delivery, creator balance, or payout processing. Do not enter payment credentials into the site. These capabilities require an account system, server-side product and order records, verified payment webhooks, entitlement checks, refund and dispute handling, and verified business/payment-provider onboarding. The existing Cloudflare Worker and its secrets are unchanged by the draft workspace.
+
+
+## Complete upgrade programme — 14 December 2026
+
+The complete direction is approved as a staged product programme. Preserve the static GitHub Pages architecture for the public front end and keep the existing Cloudflare Worker/API secrets server-side.
+
+### Stage 1 — Creator library foundation (in progress)
+- Improve the private IndexedDB library with search, type filters, sorting, favourites and renaming.
+- Retain local-only privacy and make storage limitations clear.
+- Keep original saved assets available to existing marketplace draft preparation.
+
+### Stages 2–4 — Creative tools
+- Upgrade wallpaper generation with guided styles, aspect-ratio presets, prompt assistance and clear quality/cost information.
+- Add safe image-editing workflows for user-uploaded or generated images.
+- Expand branding and advertising workflows with reusable brand profiles and export formats.
+- Reuse the existing protected Worker image-generation route where supported; do not expose provider credentials or claim unsupported model capabilities.
+
+### Stage 5 — Video
+- Distinguish local video upload/library features from actual AI video generation.
+- Integrate a video provider only after selecting a supported API, securing server-side credentials, controlling costs and validating content policies.
+
+### Stages 6–7 — Assistant and community
+- Add prompt-writing and guided creative assistance with clear AI-generated output labels.
+- Keep public community posts opt-in and retain moderation, abuse controls and privacy warnings.
+
+### Stages 8–10 — Accounts, marketplace and paid plans
+- Design authenticated user-owned cloud projects, storage quotas, account recovery and deletion/export controls.
+- Implement server-owned product files, order ledger, payment-provider integration, signed webhook verification and entitlements before enabling checkout.
+- Add subscriptions/credits only with server-enforced balances, transparent pricing, refunds, cancellation and spending limits.
+
+### Release gates
+Each stage requires mobile/desktop checks, security review, regression checks for existing workspaces, successful GitHub Pages deployment, and a live-site check. Cloudflare Worker changes are separate deployments and must not be assumed to deploy with GitHub Pages.
