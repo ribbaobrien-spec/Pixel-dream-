@@ -205,7 +205,7 @@ downloadButton.addEventListener("click", () => {
   if (!currentImageUrl) return;
   const link = document.createElement("a");
   link.href = currentImageUrl;
-  link.download = activeMode === "logo" ? "pixel-dream-business-logo.png" : activeMode === "ad" ? "pixel-dream-marketing-creative.png" : "pixel-dream-wallpaper.png";
+  link.download = document.getElementById("personalPhotoInput")?.files?.[0] ? "my-personal-photo-wallpaper." + (document.getElementById("personalPhotoInput").files[0].type.split("/")[1] || "jpg") : activeMode === "logo" ? "pixel-dream-business-logo.png" : activeMode === "ad" ? "pixel-dream-marketing-creative.png" : "pixel-dream-wallpaper.png";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -214,6 +214,45 @@ downloadButton.addEventListener("click", () => {
 newTabButton.addEventListener("click", () => {
   if (currentImageUrl) window.open(currentImageUrl, "_blank", "noopener");
 });
+
+// Personal photo wallpaper: local-only processing, preview, fit control and download.
+(() => {
+  const input = document.getElementById("personalPhotoInput");
+  const fit = document.getElementById("personalPhotoFit");
+  const status = document.getElementById("personalPhotoStatus");
+  if (!input || !fit || !status) return;
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) {
+      status.textContent = "Choose a JPG, PNG, WebP or AVIF photo.";
+      status.classList.add("error"); input.value = ""; return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      status.textContent = "That photo is larger than 15 MB. Choose a smaller image.";
+      status.classList.add("error"); input.value = ""; return;
+    }
+    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = URL.createObjectURL(file);
+    currentImageUrl = currentObjectUrl;
+    activeMode = "wallpaper";
+    resultImage.src = currentObjectUrl;
+    resultImage.alt = "Your personal photo wallpaper";
+    resultImage.style.objectFit = fit.value;
+    resultImage.hidden = false;
+    emptyPreview.hidden = true;
+    downloadButton.disabled = false;
+    newTabButton.disabled = false;
+    downloadButton.textContent = "↓ Download my wallpaper";
+    status.classList.remove("error");
+    status.textContent = "Your photo is ready. Choose how it fits, then download your wallpaper. Your original photo stays on this device.";
+    setStatus("Personal photo wallpaper ready. Your photo was not sent to the AI service.");
+    window.pixelDreamStudio?.saveCreation({blob:file, prompt:"Personal photo wallpaper", mode:"wallpaper", size:"original"});
+  });
+  fit.addEventListener("change", () => {
+    resultImage.style.objectFit = fit.value;
+  });
+})();
 
 document.getElementById("phoneClock").textContent = new Intl.DateTimeFormat([], {
   hour: "2-digit", minute: "2-digit", hour12: false
