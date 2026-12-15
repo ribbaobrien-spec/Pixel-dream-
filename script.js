@@ -435,3 +435,17 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
   document.getElementById("homeExploreButton")?.addEventListener("click",()=>openCreate("wallpaper"));
   document.querySelectorAll("[data-home-mode]").forEach(button=>button.addEventListener("click",()=>openCreate(button.dataset.homeMode)));
 })();
+
+// Allow links from the multimodal workspace to open the matching existing Pixel Dream panel.
+(() => {
+  const requested = new URLSearchParams(window.location.search).get("workspace");
+  const tabs = {
+    create: "createWorkspaceTab",
+    editor: "imageEditorWorkspaceTab",
+    library: "studioWorkspaceTab",
+    video: "videoWorkspaceTab",
+    marketplace: "marketplaceWorkspaceTab"
+  };
+  const tabId = tabs[requested];
+  if (tabId) document.getElementById(tabId)?.click();
+})();
