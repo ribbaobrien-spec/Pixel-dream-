@@ -449,3 +449,15 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
   const tabId = tabs[requested];
   if (tabId) document.getElementById(tabId)?.click();
 })();
+
+
+// Launch tools from the embedded multimodal dashboard while staying inside the app.
+document.querySelectorAll("[data-home-open-tab]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const tab = document.getElementById(button.dataset.homeOpenTab);
+    if (tab) {
+      tab.click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+});
