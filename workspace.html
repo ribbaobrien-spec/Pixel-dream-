@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Pixel Dream multimodal creative workspace for images, editing, video and brand projects.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests">
+  <title>Creative Workspace — Pixel Dream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./workspace.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">✦</span><span>pixel<span>dream</span><small>Creative workspace</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Workspace navigation">
+        <a class="nav-item active" href="./workspace.html"><span>⌂</span> Overview</a>
+        <a class="nav-item" href="./index.html?workspace=create"><span>✧</span> Create</a>
+        <a class="nav-item" href="./index.html?workspace=editor"><span>◩</span> Image editor</a>
+        <a class="nav-item" href="./index.html?workspace=library"><span>▧</span> My assets</a>
+        <a class="nav-item" href="./index.html?workspace=video"><span>▶</span> Video studio</a>
+        <a class="nav-item" href="./index.html?workspace=marketplace"><span>◇</span> Marketplace</a>
+      </nav>
+      <div class="side-label side-label-spaced">MANAGE</div>
+      <nav aria-label="Management navigation">
+        <a class="nav-item" href="#projects"><span>▦</span> Projects</a>
+        <a class="nav-item" href="#brand-kit"><span>⬡</span> Brand kit</a>
+        <a class="nav-item" href="#team"><span>♧</span> Team collaboration</a>
+        <a class="nav-item" href="#activity"><span>◷</span> Activity</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-icon">✦</span><div><strong>Pixel Dream Studio</strong><small>Personal workspace</small></div></div>
+        <a class="back-link" href="./index.html">← Back to Pixel Dream</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div><span class="eyebrow">YOUR CREATIVE HQ</span><h1>Multimodal Creative Workspace</h1></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Workspace ready</span><a class="avatar" href="./index.html" aria-label="Return to Pixel Dream">PD</a></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="muted">One place for your creative process</p><h2>Bring every idea to life.</h2><p class="subcopy">Create images, refine assets, prepare videos and organise your brand work from one focused space.</p></div>
+        <a class="primary-btn" href="./index.html?workspace=create">＋ Start creating</a>
+      </section>
+
+      <section class="capability-strip" aria-label="Creative capabilities">
+        <a href="./index.html?workspace=create"><span>▧</span> Text to image</a>
+        <a href="./index.html?workspace=editor"><span>◩</span> Image editing</a>
+        <a href="./index.html?workspace=video"><span>▶</span> Video studio</a>
+        <a href="#brand-kit"><span>⬡</span> Brand kit</a>
+        <a href="#team"><span>♧</span> Collaboration</a>
+      </section>
+
+      <section class="overview-grid" aria-label="Workspace overview">
+        <article class="metric-card"><div class="metric-head"><span>Creative tools</span><span class="metric-icon violet">✧</span></div><strong>3</strong><small>Available in your current studio</small></article>
+        <article class="metric-card"><div class="metric-head"><span>Cloud projects</span><span class="metric-icon blue">▦</span></div><strong>Coming soon</strong><small>Cloud project sync is not enabled yet</small></article>
+        <article class="metric-card"><div class="metric-head"><span>Team members</span><span class="metric-icon pink">♧</span></div><strong>Coming soon</strong><small>Shared workspaces are being prepared</small></article>
+        <article class="metric-card"><div class="metric-head"><span>Cloud storage</span><span class="metric-icon teal">▣</span></div><strong>Coming soon</strong><small>Your current library stays on this device</small></article>
+      </section>
+
+      <section class="work-area" id="projects">
+        <div class="section-heading"><div><span class="eyebrow">CREATE SOMETHING</span><h2>Choose your creative tool</h2></div><span class="section-note">Open a tool to continue in Pixel Dream.</span></div>
+        <div class="tool-grid">
+          <a class="tool-card tool-featured" href="./index.html?workspace=create">
+            <div class="tool-art art-image"><span>✧</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status live">AVAILABLE NOW</span><h3>Text to Image</h3><p>Turn a written idea into an original wallpaper, logo concept or campaign visual.</p><span class="tool-link">Open image creator ↗</span></div>
+          </a>
+          <a class="tool-card" href="./index.html?workspace=editor">
+            <div class="tool-art art-edit"><span>◩</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status live">AVAILABLE NOW</span><h3>Image Editing</h3><p>Open the existing editor to work with images and refine your creative assets.</p><span class="tool-link">Open image editor ↗</span></div>
+          </a>
+          <a class="tool-card" href="./index.html?workspace=video">
+            <div class="tool-art art-video"><span>▶</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status live">VIDEO LIBRARY</span><h3>Video Studio</h3><p>Preview and organise videos saved in this browser. AI video generation is not active yet.</p><span class="tool-link">Open video studio ↗</span></div>
+          </a>
+          <article class="tool-card" id="brand-kit">
+            <div class="tool-art art-brand"><span>⬡</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status planned">IN DEVELOPMENT</span><h3>Brand Kit</h3><p>Prepare a home for logos, colours, typography and reusable brand assets.</p><span class="tool-link muted-link">Brand management is coming next</span></div>
+          </article>
+          <article class="tool-card" id="team">
+            <div class="tool-art art-team"><span>♧</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status planned">IN DEVELOPMENT</span><h3>Team Collaboration</h3><p>Shared projects, comments, roles and review workflows will arrive after accounts are ready.</p><span class="tool-link muted-link">Team features are not enabled</span></div>
+          </article>
+          <a class="tool-card" href="./index.html?workspace=marketplace">
+            <div class="tool-art art-market"><span>◇</span><i></i><b></b></div><div class="tool-copy"><span class="tool-status safe">PRIVATE DRAFTS</span><h3>Marketplace</h3><p>Prepare digital product drafts. Public listings, checkout and payouts remain disabled.</p><span class="tool-link">Open marketplace ↗</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="info-panel" id="activity"><div class="section-heading compact"><div><span class="eyebrow">YOUR WORKFLOW</span><h2>From idea to finished asset</h2></div></div><div class="workflow"><div><span class="workflow-number">01</span><strong>Describe</strong><small>Start with a prompt or upload a photo.</small></div><div><span class="workflow-number">02</span><strong>Create</strong><small>Generate or refine your visual.</small></div><div><span class="workflow-number">03</span><strong>Keep</strong><small>Download or save it in your current library.</small></div></div></article>
+        <article class="info-panel"><div class="section-heading compact"><div><span class="eyebrow">PLATFORM STATUS</span><h2>Built with safety in mind</h2></div></div><ul class="status-list"><li><span class="check">✓</span><span><strong>Secure image API</strong><small>Generation requests use the existing Cloudflare Worker.</small></span></li><li><span class="check">✓</span><span><strong>Existing creative tools</strong><small>Current Pixel Dream features remain separate and intact.</small></span></li><li><span class="pending">◷</span><span><strong>Cloud accounts and storage</strong><small>Not enabled; requires backend setup and testing.</small></span></li></ul></article>
+      </section>
+      <footer><span>✦ PIXEL DREAM</span><span>Your satisfaction, our honor.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
