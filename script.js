@@ -1,4 +1,6 @@
 const promptInput = document.getElementById("prompt");
+const studioPrompt = new URLSearchParams(window.location.search).get("pdPrompt");
+if (studioPrompt && promptInput) promptInput.value = studioPrompt.slice(0, 700);
 const styleSelect = document.getElementById("style");
 const sizeSelect = document.getElementById("size");
 const wallpaperMood = document.getElementById("wallpaperMood");
