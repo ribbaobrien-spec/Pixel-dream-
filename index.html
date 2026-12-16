@@ -114,7 +114,36 @@
       </section>
     </section>
     <div id="createWorkspace" role="tabpanel" aria-labelledby="createWorkspaceTab">
-      <section class="intro"><div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div><h1>Your ideas.<br><span>Made visible.</span></h1><p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p><div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div></section>
+      <section class="creative-dashboard-heading" aria-label="Creative workspace overview">
+        <div class="creative-dashboard-title"><span class="eyebrow">PIXEL DREAM / CREATIVE STUDIO</span><h1>Multimodal Creative<br><span>Generation Workspace</span></h1><p>One studio for images, editing, logos, advertising and your creative library.</p></div>
+        <div class="creative-dashboard-stats">
+          <article><span>✦</span><small>CREATION TOOLS</small><strong>06</strong><em>Ready to explore</em></article>
+          <article><span>◈</span><small>AI GENERATION</small><strong>Secure</strong><em>Cloudflare protected</em></article>
+          <article><span>▣</span><small>MY LIBRARY</small><strong>Private</strong><em>Saved on this device</em></article>
+        </div>
+      </section>
+      <nav class="creative-tool-strip" aria-label="Creative tools">
+        <button type="button" data-dashboard-mode="wallpaper">▧ Text to Image</button>
+        <button type="button" data-dashboard-mode="edit">◩ Image Editing</button>
+        <button type="button" data-dashboard-mode="ad">▣ Ad Creator</button>
+        <button type="button" data-dashboard-mode="logo">⬡ Brand &amp; Logo</button>
+        <button type="button" data-dashboard-mode="library">▤ My Library</button>
+        <button type="button" data-dashboard-mode="video">▶ Video Studio</button>
+      </nav>
+      <section class="creative-workbench" aria-label="Image generation workspace">
+        <aside class="creative-create-rail">
+          <div class="creative-rail-heading"><span class="eyebrow">CREATE NEW</span><h2>Choose a tool</h2></div>
+          <button type="button" data-dashboard-mode="wallpaper"><span class="rail-tool-icon rail-image">▧</span><span><strong>Text to Image</strong><small>Generate artwork from a prompt</small></span><b>›</b></button>
+          <button type="button" data-dashboard-mode="edit"><span class="rail-tool-icon rail-edit">◩</span><span><strong>Image Editor</strong><small>Adjust and refine your images</small></span><b>›</b></button>
+          <button type="button" data-dashboard-mode="ad"><span class="rail-tool-icon rail-video">▣</span><span><strong>Ad Creator</strong><small>Build campaign visuals</small></span><b>›</b></button>
+          <button type="button" data-dashboard-mode="logo"><span class="rail-tool-icon rail-brand">⬡</span><span><strong>Brand Kit</strong><small>Design a logo concept</small></span><b>›</b></button>
+          <div class="creative-rail-note"><span>✦</span><strong>Pixel Dream Studio</strong><small>Your creative workspace</small></div>
+        </aside>
+        <section class="creative-main-panel">
+          <div class="creative-main-toolbar"><div><span class="eyebrow">IMAGE WORKSPACE</span><h2>Create</h2></div><div class="creative-view-switch"><span class="active">Canvas</span><span>Prompt</span></div></div>
+          <div class="intro"><div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div><h1>Your ideas.<br><span>Made visible.</span></h1><p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p><div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div></div>
+          <div class="mode-switch" role="tablist" aria-label="Choose what to create"><button id="wallpaperTab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="wallpaperOptions">▣ &nbsp;Wallpaper</button><button id="logoTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="logoOptions">✦ &nbsp;Business logo</button><button id="adTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="adOptions">▧ &nbsp;Marketing creative</button></div>
+          <section class="studio-grid" id="studioGrid"><div class="eyebrow"><span>✧</span> IMAGINE IT. GENERATE IT.</div><h1>Your ideas.<br><span>Made visible.</span></h1><p class="intro-copy">Create a wallpaper for your screen or a fresh logo idea for your business.</p><div class="feature-row"><span>✦ AI-generated art</span><span>▣ Phone-ready sizes</span><span>♡ Download your creations</span></div></section>
       <div class="mode-switch" role="tablist" aria-label="Choose what to create"><button id="wallpaperTab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="wallpaperOptions">▣ &nbsp;Wallpaper</button><button id="logoTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="logoOptions">✦ &nbsp;Business logo</button><button id="adTab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="adOptions">▧ &nbsp;Marketing creative</button></div>
       <section class="studio-grid" id="studioGrid">
         <div class="panel controls-panel"><div class="panel-heading"><div><span class="step">01</span><h2 id="panelTitle">Describe your dream</h2></div><span class="sparkle">✧</span></div>
@@ -130,6 +159,19 @@
           <div class="turnstile-check"><p>Complete the security check to create an image.</p><div id="imageChallenge" class="turnstile-widget" aria-label="Image creation security check"></div></div><button id="generate" class="generate-btn" type="button"><span>✦</span> Generate my wallpaper <span class="arrow">→</span></button><p class="fine-print">Powered by AI image generation. Usage may incur API charges.</p><div id="status" class="status" role="status" aria-live="polite"></div>
         </div>
         <div class="preview-column"><div class="preview-top"><div><span class="step">02</span><h2>Your creation</h2></div><span class="preview-tag">LIVE PREVIEW</span></div><div class="preview-stage"><div class="phone-frame"><div class="phone-camera"></div><div id="emptyPreview" class="empty-preview"><div class="empty-icon">✧</div><strong id="emptyTitle">Your next favourite<br>wallpaper starts here.</strong><span id="emptyHint">Write a prompt and hit generate</span></div><img id="resultImage" alt="Your generated AI wallpaper" hidden><div id="loadingOverlay" class="loading-overlay" hidden><div class="loader"></div><span id="loadingText">Dreaming up your wallpaper…</span><small>This can take a little moment</small></div><div class="phone-clock" id="phoneClock">09:41</div><div class="phone-date">Tuesday, November 11</div></div><div class="preview-glow"></div></div><div class="preview-actions"><button id="download" class="download-btn" disabled>↓ Download creation</button><button id="newTab" class="icon-btn" title="Open image in a new tab" disabled>↗</button></div><p class="preview-hint">Made for your screen, or your next big idea.</p></div>
+          </section>
+        </section>
+        <aside class="creative-properties">
+          <div class="creative-properties-heading"><span class="eyebrow">WORKSPACE GUIDE</span><h2>Properties</h2></div>
+          <div class="properties-status"><span class="live-dot"></span><span><strong>Secure connection</strong><small>Image requests use your protected service</small></span></div>
+          <div class="properties-group"><h3>Prompt assistant</h3><p>Add a creative direction to your image prompt.</p><div class="prompt-assist-chips"><button type="button" data-prompt-addon="cinematic lighting">Cinematic</button><button type="button" data-prompt-addon="neon glow and vibrant colours">Neon</button><button type="button" data-prompt-addon="ultra-detailed futuristic environment">Futuristic</button><button type="button" data-prompt-addon="professional commercial art direction">Professional</button><button type="button" data-prompt-addon="soft sunset atmosphere">Sunset</button><button type="button" data-prompt-addon="minimal clean composition">Minimal</button></div></div>
+          <div class="properties-group"><h3>Creative palette</h3><p>Colour inspiration for your next design.</p><div class="creative-palette" aria-label="Creative colour palette"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="properties-group properties-safe"><span>⌑</span><strong>Your work stays protected</strong><small>Your API credentials remain on the secure Cloudflare service, never in the browser.</small></div>
+        </aside>
+      </section>
+      <section class="creative-lower-dashboard">
+        <article class="creative-lower-card"><div class="creative-lower-title"><span class="eyebrow">YOUR WORKFLOW</span><h2>From idea to creation</h2></div><ol><li><b>01</b><span><strong>Describe</strong><small>Write your prompt or choose a tool.</small></span></li><li><b>02</b><span><strong>Generate</strong><small>Create with the protected image service.</small></span></li><li><b>03</b><span><strong>Save &amp; refine</strong><small>Download or keep it in My Library.</small></span></li></ol></article>
+        <article class="creative-lower-card"><div class="creative-lower-title"><span class="eyebrow">YOUR CREATIVE SPACE</span><h2>Explore your tools</h2></div><div class="creative-lower-links"><button type="button" data-dashboard-mode="library">▤ My Library <span>Open →</span></button><button type="button" data-dashboard-mode="edit">◩ Image Editor <span>Open →</span></button><button type="button" data-dashboard-mode="video">▶ Video Studio <span>Open →</span></button></div></article>
       </section>
     </div>
     <section id="imageEditorWorkspace" class="exchange-workspace image-editor-workspace" role="tabpanel" aria-labelledby="imageEditorWorkspaceTab" hidden>
