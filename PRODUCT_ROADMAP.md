@@ -94,6 +94,7 @@ The complete direction is approved as a staged product programme. Preserve the s
 ### Stage 5 — Video (local library enhancement implemented)
 - Keep local video upload, preview, homepage background selection and device-local IndexedDB storage.
 - Add video-library search, sorting (newest, oldest, name, largest), rename, file-size/date metadata and result counts.
+- Show saved-video storage totals and browser storage estimates where supported, warn near high storage use, and reject empty or oversized uploads.
 - Distinguish local video features from actual AI video generation. AI video generation remains unavailable until a provider is selected, server-side credentials and usage limits are configured, costs are reviewed and content policies are validated.
 
 ### Stages 6–7 — Assistant and community
