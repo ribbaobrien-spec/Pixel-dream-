@@ -91,9 +91,10 @@ The complete direction is approved as a staged product programme. Preserve the s
 - Expand branding and advertising workflows with reusable brand profiles and export formats.
 - Reuse the existing protected Worker image-generation route where supported; do not expose provider credentials or claim unsupported model capabilities.
 
-### Stage 5 — Video
-- Distinguish local video upload/library features from actual AI video generation.
-- Integrate a video provider only after selecting a supported API, securing server-side credentials, controlling costs and validating content policies.
+### Stage 5 — Video (local library enhancement implemented)
+- Keep local video upload, preview, homepage background selection and device-local IndexedDB storage.
+- Add video-library search, sorting (newest, oldest, name, largest), rename, file-size/date metadata and result counts.
+- Distinguish local video features from actual AI video generation. AI video generation remains unavailable until a provider is selected, server-side credentials and usage limits are configured, costs are reviewed and content policies are validated.
 
 ### Stages 6–7 — Assistant and community
 - Add prompt-writing and guided creative assistance with clear AI-generated output labels.
