@@ -43,6 +43,8 @@
   const put = item => withStore("readwrite", store => store.put(item));
   const remove = id => withStore("readwrite", store => store.delete(id));
   const safeName = name => String(name || "Pixel Dream video").replace(/[<>\u0000-\u001f]/g, "").slice(0, 90);
+  const formatBytes = bytes => { if (!Number.isFinite(bytes) || bytes < 0) return "Size unavailable"; const units = ["B", "KB", "MB", "GB"]; let value = bytes, unit = 0; while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; } return `${value.toFixed(unit ? 1 : 0)} ${units[unit]}`; };
+  const formatDuration = seconds => { if (!Number.isFinite(seconds) || seconds < 0) return "Duration unavailable"; const total = Math.floor(seconds); const hours = Math.floor(total / 3600); const minutes = Math.floor((total % 3600) / 60); const secs = total % 60; return hours ? `${hours}:${String(minutes).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${minutes}:${String(secs).padStart(2,"0")}`; };
 
   function clearSelectedPreview() {
     if (selectedUrl) URL.revokeObjectURL(selectedUrl);
@@ -72,7 +74,9 @@
     previewEmpty.hidden = true;
     saveButton.disabled = false;
     homepageToggle.disabled = false;
-    status.textContent = "Video ready. Preview it, then save it to your private library.";
+    const showDetails = () => { status.textContent = `Ready · ${formatBytes(file.size)} · ${formatDuration(preview.duration)}. Preview it, then save it to your private library on this device.`; };
+    preview.addEventListener("loadedmetadata", showDetails, { once: true });
+    status.textContent = `Video selected · ${formatBytes(file.size)}. Reading video details…`;
   });
   homepageToggle.addEventListener("change", () => {
     if (!selectedUrl) return;
@@ -141,6 +145,9 @@
         const title = document.createElement("div");
         title.className = "video-card-title";
         title.textContent = item.name;
+        const details = document.createElement("p");
+        details.className = "video-card-meta";
+        details.textContent = `${formatBytes(item.blob?.size || 0)} · Saved ${new Date(item.createdAt).toLocaleDateString()}`;
         const meta = document.createElement("p");
         meta.className = "video-card-meta";
         const sizeMb = ((item.blob?.size || 0) / (1024 * 1024)).toFixed(1);
