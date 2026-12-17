@@ -14,12 +14,12 @@
   const resultStatus=document.getElementById("libraryResultStatus"),search=document.getElementById("librarySearch"),typeFilter=document.getElementById("libraryType"),sortFilter=document.getElementById("librarySort");
   const urls=new Set();let cachedItems=[];
   const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const typeName=mode=>({wallpaper:"Wallpaper",logo:"Logo",ad:"Advertising"}[mode]||"Other");
+  const typeName=mode=>({wallpaper:"Wallpaper",logo:"Logo",ad:"Advertising","pixel-art":"Pixel Art"}[mode]||"Other");
   function render(){
     for(const u of urls)URL.revokeObjectURL(u);urls.clear();
     const query=search.value.trim().toLowerCase(),kind=typeFilter.value,sort=sortFilter.value;
     let items=cachedItems.filter(item=>{
-      const mode=["wallpaper","logo","ad"].includes(item.mode)?item.mode:"other";
+      const mode=["wallpaper","logo","ad","pixel-art"].includes(item.mode)?item.mode:"other";
       const haystack=(String(item.title||"")+" "+String(item.prompt||"")).toLowerCase();
       return (kind==="all"||mode===kind)&&(!query||haystack.includes(query));
     });
