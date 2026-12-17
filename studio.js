@@ -14,12 +14,12 @@
   const resultStatus=document.getElementById("libraryResultStatus"),search=document.getElementById("librarySearch"),typeFilter=document.getElementById("libraryType"),sortFilter=document.getElementById("librarySort");
   const urls=new Set();let cachedItems=[];
   const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const typeName=mode=>({wallpaper:"Wallpaper",logo:"Logo",ad:"Advertising"}[mode]||"Other");
+  const typeName=mode=>({wallpaper:"Wallpaper",logo:"Logo",ad:"Advertising","pixel-art":"Pixel Art"}[mode]||"Other");
   function render(){
     for(const u of urls)URL.revokeObjectURL(u);urls.clear();
     const query=search.value.trim().toLowerCase(),kind=typeFilter.value,sort=sortFilter.value;
     let items=cachedItems.filter(item=>{
-      const mode=["wallpaper","logo","ad"].includes(item.mode)?item.mode:"other";
+      const mode=["wallpaper","logo","ad","pixel-art"].includes(item.mode)?item.mode:"other";
       const haystack=(String(item.title||"")+" "+String(item.prompt||"")).toLowerCase();
       return (kind==="all"||mode===kind)&&(!query||haystack.includes(query));
     });
@@ -34,7 +34,7 @@
     }).join("");
   }
   async function refresh(){try{cachedItems=await all();render();document.getElementById("storageStatus").textContent="On this device";}catch(e){document.getElementById("storageStatus").textContent="Unavailable";resultStatus.textContent="Your private library could not be opened.";gallery.innerHTML='<div class="listing-message">'+escapeHtml(e.message)+'</div>';}}
-  window.pixelDreamStudio={async saveCreation({blob,prompt,mode,size}){try{await put({id:crypto.randomUUID(),blob,title:String(prompt||"").slice(0,90)||"Untitled creation",prompt,mode,size,createdAt:Date.now(),favorite:false});if(!document.getElementById("studioWorkspace").hidden)await refresh();}catch(e){const box=document.getElementById("status");if(box)box.textContent="Image created, but it could not be saved to your local library: "+e.message;}}};
+  window.pixelDreamStudio={async saveCreation({blob,prompt,mode,size}){try{await put({id:crypto.randomUUID(),blob,title:String(prompt||"").slice(0,90)||"Untitled creation",prompt,mode,size,createdAt:Date.now(),favorite:false});if(!document.getElementById("studioWorkspace").hidden)await refresh();return true;}catch(e){const box=document.getElementById("status");if(box)box.textContent="Image created, but it could not be saved to your local library: "+e.message;return false;}}};
   document.getElementById("studioWorkspaceTab").addEventListener("click",()=>{document.getElementById("studioWorkspaceTab").setAttribute("aria-selected","true");for(const id of ["createWorkspaceTab","exchangeWorkspaceTab","ideasWorkspaceTab"])document.getElementById(id).setAttribute("aria-selected","false");for(const id of ["createWorkspace","exchangeWorkspace","ideasWorkspace"])document.getElementById(id).hidden=true;document.getElementById("studioWorkspace").hidden=false;refresh();});
   for(const tabId of ["createWorkspaceTab","exchangeWorkspaceTab","ideasWorkspaceTab"]){document.getElementById(tabId).addEventListener("click",()=>{document.getElementById("studioWorkspace").hidden=true;document.getElementById("studioWorkspaceTab").setAttribute("aria-selected","false");});}
   document.getElementById("saveCreator").addEventListener("click",()=>{try{localStorage.setItem("pixel-dream-creator-name",document.getElementById("creatorName").value.trim().slice(0,40));status.textContent="Saved on this device.";status.classList.remove("error");}catch{status.textContent="Could not save this profile in your browser.";status.classList.add("error");}});
