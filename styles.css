@@ -492,3 +492,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .brand-kit-preview-wrap canvas{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
 .brand-kit-empty{padding:44px 16px;color:#aaa4c0;text-align:center;font-size:13px}
 @media(max-width:560px){.brand-kit-heading{flex-direction:column}.brand-kit-actions{display:grid;grid-template-columns:1fr}.brand-swatch{height:38px}}
+
+
+/* Stage 5: searchable, sortable local video library */
+.video-library-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 0 14px;align-items:end}.video-search-label{grid-column:auto;margin:0 0 -3px;font-size:8px}.video-library-tools input,.video-library-tools select{height:40px;padding:0 10px;font-size:11px}.video-library-count{grid-column:1/-1;margin:2px 0 0;color:#9d9ab5;font-size:10px}.video-card-meta{margin:5px 0 0;color:#8f8ba8;font-size:9px}.video-card-actions{flex-wrap:wrap}.video-card-actions button{min-height:34px}@media(max-width:480px){.video-library-tools{grid-template-columns:1fr}.video-search-label{margin-top:4px}.video-library-count{grid-column:1}}
