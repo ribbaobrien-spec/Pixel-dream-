@@ -40,8 +40,8 @@
   document.getElementById("pixelArtSave").addEventListener("click",async()=>{
     const blob=await exportBlob();if(!blob){status.textContent="Could not save this drawing.";return;}
     if(!window.pixelDreamStudio?.saveCreation){status.textContent="Your library is not ready yet. Please try again.";return;}
-    await window.pixelDreamStudio.saveCreation({blob,prompt:"Pixel Art Playground drawing",mode:"pixel-art",size:grid+"x"+grid});
-    status.textContent="Saved to My Library on this device. Keep creating!";
+    const saved=await window.pixelDreamStudio.saveCreation({blob,prompt:"Pixel Art Playground drawing",mode:"pixel-art",size:grid+"x"+grid});
+    status.textContent=saved?"Saved to My Library on this device. Keep creating!":"The drawing could not be saved. Check your library storage and try again.";
   });
   document.getElementById("openPixelArtStudio")?.addEventListener("click",()=>{
     const panel=document.getElementById("pixelArtStudio");panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
