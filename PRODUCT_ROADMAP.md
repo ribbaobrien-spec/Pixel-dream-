@@ -108,4 +108,10 @@ The complete direction is approved as a staged product programme. Preserve the s
 
 ### Release gates
 Each stage requires mobile/desktop checks, security review, regression checks for existing workspaces, successful GitHub Pages deployment, and a live-site check. Cloudflare Worker changes are separate deployments and must not be assumed to deploy with GitHub Pages.
-\n\n### Stage 6 — Guided Prompt Assistant (implemented)\n- Upgrade the existing wallpaper prompt-polish control into a guided assistant that uses the creator’s selected art style, visual mood, composition and output format.\n- Run assistance locally in the browser without sending an additional request, adding provider costs, or exposing credentials.\n- Keep the creator in control: generated prompt text remains editable and must be reviewed before image generation.\n- Expand the prompt field to the Worker-supported 700-character limit. The existing protected image-generation flow and Turnstile checks remain the only generation path.\n
+
+
+### Stage 6 — Guided Prompt Assistant (implemented)
+- Upgrade the existing wallpaper prompt-polish control into a guided assistant that uses the creator’s selected art style, visual mood, composition and output format.
+- Run assistance locally in the browser without sending an additional request, adding provider costs, or exposing credentials.
+- Keep the creator in control: generated prompt text remains editable and must be reviewed before image generation.
+- Expand the prompt field to the Worker-supported 700-character limit. The existing protected image-generation flow and Turnstile checks remain the only generation path.
