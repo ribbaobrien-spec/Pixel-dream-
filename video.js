@@ -12,6 +12,7 @@
   const searchInput = document.getElementById("videoSearch");
   const sortSelect = document.getElementById("videoSort");
   const libraryCount = document.getElementById("videoLibraryCount");
+  const storageUsage = document.getElementById("videoStorageUsage");
   const homepageToggle = document.getElementById("homepageVideoToggle");
   const backdrop = document.getElementById("homepageVideoBackdrop");
   const backgroundVideo = document.getElementById("homepageBackgroundVideo");
@@ -67,6 +68,7 @@
     const validType = ["video/mp4", "video/webm", "video/ogg"].includes(file.type) || /\.(mp4|webm|ogv)$/i.test(file.name);
     if (!validType) { status.textContent = "Please choose an MP4, WebM, or OGG video."; return; }
     if (file.size > MAX_BYTES) { status.textContent = "This video is larger than 100 MB. Choose a smaller file."; return; }
+    if (file.size === 0) { status.textContent = "This video file is empty. Choose another file."; return; }
     selectedFile = file;
     selectedUrl = URL.createObjectURL(file);
     preview.src = selectedUrl;
@@ -107,9 +109,32 @@
     } finally { saveButton.disabled = false; }
   });
 
+  async function updateStorageUsage(items) {
+    if (!storageUsage) return;
+    const savedBytes = items.reduce((sum, item) => sum + (item.blob?.size || 0), 0);
+    const savedText = formatBytes(savedBytes);
+    if (!navigator.storage?.estimate) {
+      storageUsage.textContent = `Videos use ${savedText} on this device. Browser storage quota details are unavailable.`;
+      return;
+    }
+    try {
+      const estimate = await navigator.storage.estimate();
+      const quota = Number.isFinite(estimate.quota) ? estimate.quota : 0;
+      const usage = Number.isFinite(estimate.usage) ? estimate.usage : 0;
+      const percent = quota > 0 ? Math.min(100, Math.round(usage / quota * 100)) : null;
+      storageUsage.textContent = quota
+        ? `Your videos: ${savedText} · Browser storage: ${formatBytes(usage)} of ${formatBytes(quota)} used (${percent}%). Other websites and browser data may share this space.`
+        : `Your videos use ${savedText} on this device.`;
+      storageUsage.classList.toggle("is-storage-warning", percent !== null && percent >= 85);
+    } catch {
+      storageUsage.textContent = `Your videos use ${savedText} on this device. Storage estimate unavailable.`;
+    }
+  }
+
   async function refresh() {
     try {
       const items = await getAll();
+      updateStorageUsage(items);
       const query = (searchInput?.value || "").trim().toLowerCase();
       const sort = sortSelect?.value || "newest";
       const filtered = items.filter(item => String(item.name || "").toLowerCase().includes(query));
@@ -145,13 +170,9 @@
         const title = document.createElement("div");
         title.className = "video-card-title";
         title.textContent = item.name;
-        const details = document.createElement("p");
-        details.className = "video-card-meta";
-        details.textContent = `${formatBytes(item.blob?.size || 0)} · Saved ${new Date(item.createdAt).toLocaleDateString()}`;
         const meta = document.createElement("p");
         meta.className = "video-card-meta";
-        const sizeMb = ((item.blob?.size || 0) / (1024 * 1024)).toFixed(1);
-        meta.textContent = `${sizeMb} MB · ${new Date(item.createdAt).toLocaleDateString()}`;
+        meta.textContent = `${formatBytes(item.blob?.size || 0)} · Saved ${new Date(item.createdAt).toLocaleDateString()}`;
         const actions = document.createElement("div");
         actions.className = "video-card-actions";
         const download = document.createElement("button");
