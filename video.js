@@ -9,6 +9,9 @@
   const status = document.getElementById("videoStatus");
   const saveButton = document.getElementById("saveVideo");
   const gallery = document.getElementById("videoGallery");
+  const searchInput = document.getElementById("videoSearch");
+  const sortSelect = document.getElementById("videoSort");
+  const libraryCount = document.getElementById("videoLibraryCount");
   const homepageToggle = document.getElementById("homepageVideoToggle");
   const backdrop = document.getElementById("homepageVideoBackdrop");
   const backgroundVideo = document.getElementById("homepageBackgroundVideo");
@@ -103,17 +106,27 @@
   async function refresh() {
     try {
       const items = await getAll();
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      const sort = sortSelect?.value || "newest";
+      const filtered = items.filter(item => String(item.name || "").toLowerCase().includes(query));
+      filtered.sort((a, b) => {
+        if (sort === "oldest") return a.createdAt - b.createdAt;
+        if (sort === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+        if (sort === "largest") return (b.blob?.size || 0) - (a.blob?.size || 0);
+        return b.createdAt - a.createdAt;
+      });
+      if (libraryCount) libraryCount.textContent = `${filtered.length} of ${items.length} video${items.length === 1 ? "" : "s"} shown · stored on this device`;
       for (const url of urls) URL.revokeObjectURL(url);
       urls.clear();
       gallery.replaceChildren();
-      if (!items.length) {
+      if (!items.length || !filtered.length) {
         const empty = document.createElement("div");
         empty.className = "listing-message";
-        empty.textContent = "No saved videos yet. Choose a video above to get started.";
+        empty.textContent = items.length ? "No videos match your search. Try another name." : "No saved videos yet. Choose a video above to get started.";
         gallery.append(empty);
         return;
       }
-      items.sort((a, b) => b.createdAt - a.createdAt).forEach(item => {
+      filtered.forEach(item => {
         const card = document.createElement("article");
         card.className = "video-card";
         const player = document.createElement("video");
@@ -128,6 +141,10 @@
         const title = document.createElement("div");
         title.className = "video-card-title";
         title.textContent = item.name;
+        const meta = document.createElement("p");
+        meta.className = "video-card-meta";
+        const sizeMb = ((item.blob?.size || 0) / (1024 * 1024)).toFixed(1);
+        meta.textContent = `${sizeMb} MB · ${new Date(item.createdAt).toLocaleDateString()}`;
         const actions = document.createElement("div");
         actions.className = "video-card-actions";
         const download = document.createElement("button");
@@ -139,6 +156,17 @@
           a.download = item.name || "pixel-dream-video";
           document.body.append(a); a.click(); a.remove();
         });
+        const rename = document.createElement("button");
+        rename.type = "button";
+        rename.textContent = "Rename";
+        rename.addEventListener("click", async () => {
+          const nextName = window.prompt("Enter a name for this video:", item.name);
+          if (nextName === null) return;
+          const cleanName = safeName(nextName.trim());
+          if (!cleanName) { status.textContent = "Please enter a video name."; return; }
+          try { await put({ ...item, name: cleanName }); await refresh(); status.textContent = "Video renamed."; }
+          catch (error) { status.textContent = error.message || "Could not rename this video."; }
+        });
         const del = document.createElement("button");
         del.type = "button";
         del.textContent = "Delete";
@@ -147,8 +175,8 @@
           try { await remove(item.id); await refresh(); }
           catch (error) { status.textContent = error.message || "Could not delete this video."; }
         });
-        actions.append(download, del);
-        body.append(title, actions);
+        actions.append(download, rename, del);
+        body.append(title, meta, actions);
         card.append(player, body);
         gallery.append(card);
       });
@@ -157,6 +185,8 @@
     }
   }
   document.getElementById("refreshVideos").addEventListener("click", refresh);
+  searchInput?.addEventListener("input", refresh);
+  sortSelect?.addEventListener("change", refresh);
   window.addEventListener("beforeunload", () => {
     if (selectedUrl) URL.revokeObjectURL(selectedUrl);
     if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
