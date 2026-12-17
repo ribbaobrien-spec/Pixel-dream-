@@ -5,6 +5,7 @@ const APP_SHELL = [
   "./styles.css",
   "./script.js",
   "./image-editor.js",
+  "./brand-kit.js",
   "./studio.js",
   "./marketplace.js",
   "./video.js",
