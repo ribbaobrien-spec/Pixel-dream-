@@ -502,3 +502,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .video-card-meta{margin:7px 0 12px;color:#9290aa;font-size:10px;line-height:1.5}
 .video-card-body{min-width:0}
 .video-card-title{overflow-wrap:anywhere}
+
+.video-storage-usage{grid-column:1/-1;margin:0;color:#aaa6bd;font-size:10px;line-height:1.5}.video-storage-usage.is-storage-warning{color:#f0b45b}
