@@ -496,3 +496,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Stage 5: searchable, sortable local video library */
 .video-library-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 0 14px;align-items:end}.video-search-label{grid-column:auto;margin:0 0 -3px;font-size:8px}.video-library-tools input,.video-library-tools select{height:40px;padding:0 10px;font-size:11px}.video-library-count{grid-column:1/-1;margin:2px 0 0;color:#9d9ab5;font-size:10px}.video-card-meta{margin:5px 0 0;color:#8f8ba8;font-size:9px}.video-card-actions{flex-wrap:wrap}.video-card-actions button{min-height:34px}@media(max-width:480px){.video-library-tools{grid-template-columns:1fr}.video-search-label{margin-top:4px}.video-library-count{grid-column:1}}
+
+
+/* Video Studio metadata */
+.video-card-meta{margin:7px 0 12px;color:#9290aa;font-size:10px;line-height:1.5}
+.video-card-body{min-width:0}
+.video-card-title{overflow-wrap:anywhere}
