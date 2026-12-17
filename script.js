@@ -47,16 +47,31 @@ document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {
 });
 
 document.getElementById("polishWallpaperPrompt")?.addEventListener("click", () => {
-  const original = promptInput.value.trim();
+  const original = promptInput.value.trim().replace(/\s+/g, " ").replace(/[.!?]*$/, "");
   if (!original) {
-    setStatus("Write your wallpaper idea first, then polish it.", true);
+    setStatus("Write your wallpaper idea first, then ask the Prompt Assistant to improve it.", true);
     promptInput.focus();
     return;
   }
-  const polished = original.replace(/\s+/g, " ").replace(/[.!?]*$/, "");
-  promptInput.value = polished + ", clear focal subject, thoughtful background details, balanced visual hierarchy, refined lighting, crisp textures and a polished finish";
-  promptInput.value = promptInput.value.slice(0, 500);
-  document.getElementById("wallpaperPromptHint").textContent = "Prompt polished locally — review or edit it before generating.";
+
+  // Guided prompt assistance runs in the browser: no extra API request or charge.
+  const style = styleSelect.selectedOptions[0]?.textContent.trim() || "Digital art";
+  const mood = wallpaperMood.selectedOptions[0]?.textContent.trim() || "Calm and peaceful";
+  const composition = wallpaperComposition.value;
+  const format = sizeSelect.selectedOptions[0]?.textContent.trim() || "Phone · Portrait";
+  const guidance = [
+    "Visual style: " + style,
+    "Mood: " + mood,
+    "Composition: " + composition,
+    "Format: " + format,
+    "Use a clear focal subject, intentional lighting, balanced detail and a clean, polished finish."
+  ];
+  const additions = guidance.filter((part) => !original.toLowerCase().includes(part.toLowerCase()));
+  const polished = [original, ...additions].join(". ").slice(0, 700);
+  promptInput.value = polished;
+  const hint = document.getElementById("wallpaperPromptHint");
+  hint.textContent = "Prompt Assistant added your selected style, mood, composition and format. Review the prompt before generating.";
+  setStatus("Your prompt has been improved locally. No extra AI request was made.");
   promptInput.focus();
 });
 
