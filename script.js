@@ -192,7 +192,12 @@ generateButton.addEventListener("click", async () => {
 
   const turnstileToken = window.pixelDreamTurnstile?.getToken("imageChallenge");
   if (!turnstileToken) {
-    setStatus("Complete the security check above before creating an image.", true);
+    setStatus(
+      window.turnstile
+        ? "Complete the Cloudflare security check above. If it stays on “Verifying…”, check your connection and reload the page."
+        : "The Cloudflare security check is still loading. Wait a moment, then try again.",
+      true
+    );
     return;
   }
 
