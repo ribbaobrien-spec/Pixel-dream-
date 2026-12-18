@@ -387,12 +387,49 @@ export default {
       });
 
       if (!upstream.ok) {
-        console.error("OpenAI image request failed:",upstream.status);
-        const status = upstream.status === 429 ? 429 : 502;
+        // Read only the provider's structured error classification. Never log or
+        // return request headers, credentials, prompts, or raw provider responses.
+        let providerError = {};
+        try {
+          const payload = await upstream.json();
+          providerError = payload && typeof payload.error === "object" ? payload.error : {};
+        } catch {}
+
+        const code = typeof providerError.code === "string" ? providerError.code : "";
+        const type = typeof providerError.type === "string" ? providerError.type : "";
+        console.error("OpenAI image request failed:", {
+          status:upstream.status,
+          code:code.slice(0,80),
+          type:type.slice(0,80)
+        });
+
+        if (upstream.status === 429 && (code === "insufficient_quota" || code === "billing_hard_limit_reached")) {
+          return new Response(
+            "Image generation is temporarily unavailable because the API project has reached its usage or billing limit. Check the OpenAI API billing and usage limits.",
+            {status:429,headers:corsHeaders}
+          );
+        }
+        if (upstream.status === 429) {
+          return new Response(
+            "Image generation is receiving too many requests. Please wait a moment and try again.",
+            {status:429,headers:corsHeaders}
+          );
+        }
+        if (upstream.status === 401 || upstream.status === 403) {
+          return new Response(
+            "The image service credentials or project permissions need attention. The site owner must check the Cloudflare OPENAI_API_KEY secret and OpenAI project access.",
+            {status:503,headers:corsHeaders}
+          );
+        }
+        if (upstream.status === 400) {
+          return new Response(
+            "The image request was rejected. Please try a shorter prompt or contact the site owner if this continues.",
+            {status:400,headers:corsHeaders}
+          );
+        }
         return new Response(
-          status === 429 ? "Image service is busy or the API usage limit was reached. Try again later." :
-          "The image service could not complete the request. Please try again.",
-          {status,headers:corsHeaders}
+          "The image service is temporarily unavailable. Please try again later.",
+          {status:503,headers:corsHeaders}
         );
       }
 
