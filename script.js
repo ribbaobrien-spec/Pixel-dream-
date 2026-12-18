@@ -328,7 +328,7 @@ document.querySelector(".phone-date").textContent = new Intl.DateTimeFormat([], 
 
 // Pixel Dream workspace menu: accessible tab navigation and deep links.
 (() => {
-  const tabs = Array.from(document.querySelectorAll(".workspace-tab"));
+  const tabs = Array.from(document.querySelectorAll('.workspace-tab[role="tab"][aria-controls]'));
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
   if (!tabs.length || tabs.some((tab, index) => !panels[index])) return;
 
