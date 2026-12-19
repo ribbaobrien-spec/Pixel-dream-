@@ -67,7 +67,14 @@ document.getElementById("polishWallpaperPrompt")?.addEventListener("click", () =
     "Use a clear focal subject, intentional lighting, balanced detail and a clean, polished finish."
   ];
   const additions = guidance.filter((part) => !original.toLowerCase().includes(part.toLowerCase()));
-  const polished = [original, ...additions].join(". ").slice(0, 700);
+  // Keep the user's original idea intact and add only complete guidance
+  // sentences that fit the Worker-supported prompt limit.
+  let polished = original.slice(0, 700);
+  for (const part of additions) {
+    const candidate = polished ? polished + ". " + part : part;
+    if (candidate.length > 700) continue;
+    polished = candidate;
+  }
   promptInput.value = polished;
   const hint = document.getElementById("wallpaperPromptHint");
   hint.textContent = "Prompt Assistant added your selected style, mood, composition and format. Review the prompt before generating.";
