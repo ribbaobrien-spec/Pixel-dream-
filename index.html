@@ -294,9 +294,23 @@
         </section>
       </div>
     </section>
-    <footer><span>✦ PIXEL DREAM</span><span>Made for your screens, businesses, and ideas.</span></footer>
+  
+  <section id="pixelDreamAssistant" class="pd-assistant" aria-label="Pixel Dream AI assistant">
+    <button id="pdAssistantLauncher" class="pd-assistant-launcher" type="button" aria-expanded="false" aria-controls="pdAssistantPanel">
+      <span class="pd-assistant-spark" aria-hidden="true">✦</span><span>Ask Pixel AI</span>
+    </button>
+    <section id="pdAssistantPanel" class="pd-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="pdAssistantTitle" hidden>
+      <header class="pd-assistant-header"><div><span class="pd-assistant-avatar" aria-hidden="true">✦</span><div><h2 id="pdAssistantTitle">Pixel Dream Assistant</h2><p>Creative help, ideas and app guidance</p></div></div><button id="pdAssistantClose" type="button" aria-label="Close assistant">×</button></header>
+      <div id="pdAssistantMessages" class="pd-assistant-messages" aria-live="polite"><article class="pd-assistant-message assistant">Hi! I’m your Pixel Dream assistant. I can help you create wallpapers, improve prompts, design logos, make campaign visuals and find your way around the app.</article></div>
+      <div class="pd-assistant-challenge"><span>Quick security check before chatting</span><div id="assistantChallenge"></div></div>
+      <form id="pdAssistantForm" class="pd-assistant-form"><label class="pd-sr-only" for="pdAssistantInput">Ask Pixel Dream Assistant</label><textarea id="pdAssistantInput" maxlength="1000" rows="2" placeholder="What would you like help with?" required></textarea><button id="pdAssistantSend" type="submit" aria-label="Send message">↑</button></form>
+      <p id="pdAssistantStatus" class="pd-assistant-status" role="status">Your messages are sent securely for a reply. Don’t share passwords or payment details.</p>
+    </section>
+  </section>
+
+  <footer><span>✦ PIXEL DREAM</span><span>Made for your screens, businesses, and ideas.</span></footer>
   </main>
-  <script src="script.js"></script><script src="home-shortcut.js" defer></script><script src="image-editor.js"></script><script src="brand-kit.js"></script><script src="exchange.js"></script><script src="studio.js"></script><script src="marketplace.js"></script><script src="video.js"></script><script src="pixel-art.js"></script><script src="ideas.js"></script><script src="./turnstile.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script><script src="pwa.js" defer></script>
+  <script src="script.js"></script><script src="assistant.js" defer></script><script src="home-shortcut.js" defer></script><script src="image-editor.js"></script><script src="brand-kit.js"></script><script src="exchange.js"></script><script src="studio.js"></script><script src="marketplace.js"></script><script src="video.js"></script><script src="pixel-art.js"></script><script src="ideas.js"></script><script src="./turnstile.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script><script src="pwa.js" defer></script>
   
 </body>
 </html>
