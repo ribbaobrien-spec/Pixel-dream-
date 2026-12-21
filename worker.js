@@ -318,6 +318,54 @@ async function handleIdeas(request, env, corsHeaders) {
   }
 }
 
+
+async function handleAssistant(request, env, corsHeaders) {
+  if (request.method !== "POST") return jsonResponse({error:"Method not allowed."},405,corsHeaders);
+  try {
+    const body = await readJsonRequest(request, 8192);
+    const message = cleanText(body.message);
+    const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
+    if (!message || message.length > 1000) return jsonResponse({error:"Write a message of 1–1000 characters."},400,corsHeaders);
+    if (history.length > 8 || history.some(item => !item || !["user","assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 1000)) {
+      return jsonResponse({error:"The conversation is too long. Please start a new chat."},400,corsHeaders);
+    }
+    if (!env.OPENAI_API_KEY) return jsonResponse({error:"The assistant is not configured yet."},503,corsHeaders);
+    if (!await verifyTurnstile(body.turnstileToken,env,"assistant-chat")) {
+      return jsonResponse({error:"Complete the security check before sending your message."},403,corsHeaders);
+    }
+    const instructions = "You are Pixel Dream Assistant, a friendly, practical helper inside the Pixel Dream creative app. Help users navigate the app and create wallpapers, use their own photos, improve image prompts, design logo concepts, make marketing visuals, edit images, use Pixel Art, manage their local library, and understand the company exchange and private marketplace drafts. Give clear step-by-step guidance suitable for beginners. Be honest about limits: image generation uses the app's protected Cloudflare service; saved library items are stored in the current browser/device; video generation, public marketplace sales, payments, accounts, and cloud sync are not currently active unless the app explicitly shows otherwise. Never ask for passwords, API keys, payment credentials, or private personal data. Do not claim to perform actions in the app; explain how the user can do them. Keep replies concise and helpful.";
+    const input = [
+      {role:"system",content:instructions},
+      ...history.map(item => ({role:item.role,content:item.content})),
+      {role:"user",content:message}
+    ];
+    const upstream = await fetch("https://api.openai.com/v1/responses",{
+      method:"POST",
+      headers:{"Authorization":`Bearer ${env.OPENAI_API_KEY}`,"Content-Type":"application/json"},
+      body:JSON.stringify({model:"gpt-4.1-mini",input,max_output_tokens:350})
+    });
+    if (!upstream.ok) {
+      let classification = "unknown";
+      try { const payload = await upstream.json(); classification = typeof payload?.error?.code === "string" ? payload.error.code.slice(0,80) : "provider_error"; } catch {}
+      console.error("Pixel Dream assistant provider error:",upstream.status,classification);
+      return jsonResponse({error:upstream.status===429 ? "The assistant is busy or its usage limit has been reached. Please try again later." : "The assistant is temporarily unavailable. Please try again later."},upstream.status===429?429:503,corsHeaders);
+    }
+    const result = await upstream.json();
+    let reply = typeof result.output_text === "string" ? result.output_text.trim() : "";
+    if (!reply && Array.isArray(result.output)) {
+      reply = result.output.flatMap(item => Array.isArray(item.content) ? item.content : [])
+        .filter(part => part && part.type === "output_text" && typeof part.text === "string")
+        .map(part => part.text).join("\n").trim();
+    }
+    if (!reply) return jsonResponse({error:"The assistant could not create a reply. Please try again."},502,corsHeaders);
+    return jsonResponse({reply:reply.slice(0,4000)},200,corsHeaders);
+  } catch (error) {
+    if (error instanceof RequestInputError) return jsonResponse({error:error.message},error.status,corsHeaders);
+    console.error("Pixel Dream assistant request failed:",error instanceof Error ? error.name : "UnknownError");
+    return jsonResponse({error:"The assistant could not complete that request."},500,corsHeaders);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -345,6 +393,7 @@ export default {
     const path = new URL(request.url).pathname.replace(/\/+$/,"") || "/";
     if (path === "/trades") return handleTrades(request,env,corsHeaders);
     if (path === "/ideas") return handleIdeas(request,env,corsHeaders);
+    if (path === "/assistant") return handleAssistant(request,env,corsHeaders);
     if (path !== "/generate") return new Response("Not found",{status:404,headers:corsHeaders});
 
     if (request.method !== "POST") {
