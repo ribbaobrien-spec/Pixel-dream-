@@ -3,7 +3,8 @@
   const configs = [
     ["imageChallenge", "image-generation"],
     ["swapChallenge", "swap-post"],
-    ["ideaChallenge", "idea-post"]
+    ["ideaChallenge", "idea-post"],
+    ["assistantChallenge", "assistant-chat"]
   ];
   const tokens = new Map();
   const widgetIds = new Map();
