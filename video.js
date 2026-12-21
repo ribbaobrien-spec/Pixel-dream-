@@ -43,7 +43,7 @@
   const getAll = () => withStore("readonly", store => store.getAll());
   const put = item => withStore("readwrite", store => store.put(item));
   const remove = id => withStore("readwrite", store => store.delete(id));
-  const safeName = name => String(name || "Pixel Dream video").replace(/[<>\u0000-\u001f]/g, "").slice(0, 90);
+  const createId = () => (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")\n    ? crypto.randomUUID()\n    : "pd-video-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);\n  const safeName = name => String(name || "Pixel Dream video").replace(/[<>\u0000-\u001f]/g, "").slice(0, 90);
   const formatBytes = bytes => { if (!Number.isFinite(bytes) || bytes < 0) return "Size unavailable"; const units = ["B", "KB", "MB", "GB"]; let value = bytes, unit = 0; while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; } return `${value.toFixed(unit ? 1 : 0)} ${units[unit]}`; };
   const formatDuration = seconds => { if (!Number.isFinite(seconds) || seconds < 0) return "Duration unavailable"; const total = Math.floor(seconds); const hours = Math.floor(total / 3600); const minutes = Math.floor((total % 3600) / 60); const secs = total % 60; return hours ? `${hours}:${String(minutes).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${minutes}:${String(secs).padStart(2,"0")}`; };
 
@@ -101,7 +101,7 @@
     if (!selectedFile) return;
     saveButton.disabled = true;
     try {
-      await put({ id: crypto.randomUUID(), name: safeName(selectedFile.name), type: selectedFile.type, blob: selectedFile, createdAt: Date.now() });
+      await put({ id: createId(), name: safeName(selectedFile.name), type: selectedFile.type, blob: selectedFile, createdAt: Date.now() });
       status.textContent = "Saved on this device. Your video is not uploaded to a server.";
       await refresh();
     } catch (error) {
