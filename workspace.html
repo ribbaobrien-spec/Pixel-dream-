@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0a06">
   <meta name="description" content="Pixel Dream AI Studio — create, edit and organise your visual ideas.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://hello-world-curly-water-4b09.ribbaobrien.workers.dev; upgrade-insecure-requests">
   <title>AI Studio — Pixel Dream</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./workspace.css">
   <script src="./workspace.js" defer></script>
+  <script src="./turnstile.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=pixelDreamTurnstileLoaded&amp;render=explicit" async defer></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -60,6 +62,7 @@
           </div>
           <div class="prompt-actions"><a class="secondary-btn" href="./index.html?workspace=create">Advanced settings</a><button class="generate-btn" id="studioGenerate" type="button">✦ Generate image <span>→</span></button></div>
           <div class="secure-note"><span>⌑</span><p><strong>Your creations stay protected.</strong><br>Image requests use Pixel Dream’s existing secure Cloudflare service. Your API credentials are never placed in this page.</p></div>
+          <div class="workspace-security"><strong>Security check</strong><div id="imageChallenge" class="turnstile-widget" aria-label="Image creation security check"></div><p id="studioStatus" role="status" aria-live="polite">Complete the security check, then generate your image.</p></div>
           <div class="panel-footer"><span>Generation is available in Create</span><a href="./index.html?workspace=create">Open full creator ↗</a></div>
         </section>
 
@@ -67,8 +70,11 @@
           <div class="preview-toolbar"><div><span class="eyebrow">CANVAS</span><h2>Creation preview</h2></div><div class="preview-tools"><span class="zoom-pill">Fit to screen</span><a class="download-link" href="./index.html?workspace=create">Create ↗</a></div></div>
           <div class="canvas-frame" id="canvasFrame">
             <div class="canvas-glow"></div>
-            <div class="empty-preview"><div class="preview-symbol">✧</div><h3>Your next idea starts here.</h3><p>Write a prompt, then continue in the secure image creator to generate your artwork.</p><a href="./index.html?workspace=create">Open image creator <span>→</span></a></div>
+            <div class="empty-preview" id="workspaceEmptyPreview"><div class="preview-symbol">✧</div><h3>Your next idea starts here.</h3><p>Write a prompt, complete the security check and generate your artwork right here.</p></div>
+            <img id="workspaceResultImage" alt="Your generated Pixel Dream artwork" hidden>
+            <div class="workspace-loading" id="workspaceLoading" hidden><span class="workspace-spinner"></span><strong>Creating your image…</strong><small>This can take a little moment.</small></div>
           </div>
+          <div class="workspace-result-actions"><button type="button" id="workspaceDownload" disabled>↓ Download image</button><span id="workspaceSaveStatus">Your saved creations appear in Recent work.</span></div>
           <section class="task-section" id="tasks">
             <div class="task-heading"><div><span class="eyebrow">RECENT WORK</span><h2>Recent creations</h2></div><a href="./index.html?workspace=library">View all ↗</a></div>
             <div class="task-list" id="recentCreations"><div class="task-empty">Your saved images from this device will appear here.</div></div>
