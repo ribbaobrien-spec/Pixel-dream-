@@ -115,3 +115,11 @@ Each stage requires mobile/desktop checks, security review, regression checks fo
 - Run assistance locally in the browser without sending an additional request, adding provider costs, or exposing credentials.
 - Keep the creator in control: generated prompt text remains editable and must be reviewed before image generation.
 - Expand the prompt field to the Worker-supported 700-character limit. The existing protected image-generation flow and Turnstile checks remain the only generation path.
+
+
+### Stage 6 — Pixel Dream AI Assistant (source implemented; Worker release pending)
+- A floating, mobile-responsive assistant helps users navigate the studio and get practical guidance for wallpapers, prompt writing, logo concepts, campaign visuals, image editing and the local creator library.
+- The browser sends chat messages to the dedicated Cloudflare Worker /assistant route. OpenAI credentials remain in the Worker secret store, and a separate Turnstile action (assistant-chat) is verified server-side.
+- Conversation history is limited to eight short messages. The Worker validates message and history shape/size before forwarding the request. Assistant replies are rendered as text, not HTML.
+- GitHub Pages deployment publishes the interface and browser client only. The updated worker.js must be deployed separately to the existing Cloudflare Worker before live chat can work. The existing OPENAI_API_KEY and TURNSTILE_SECRET secrets must remain configured; no new key is required.
+- Live chat remains unverified until the Worker update is deployed and a successful Turnstile-protected conversation is tested.
