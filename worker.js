@@ -324,11 +324,12 @@ async function handleAssistant(request, env, corsHeaders) {
   try {
     const body = await readJsonRequest(request, 8192);
     const message = cleanText(body.message);
-    const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
+    const historyInput = body.history === undefined ? [] : body.history;
     if (!message || message.length > 1000) return jsonResponse({error:"Write a message of 1–1000 characters."},400,corsHeaders);
-    if (history.length > 8 || history.some(item => !item || !["user","assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 1000)) {
-      return jsonResponse({error:"The conversation is too long. Please start a new chat."},400,corsHeaders);
+    if (!Array.isArray(historyInput) || historyInput.length > 8 || historyInput.some(item => !item || !["user","assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 1000)) {
+      return jsonResponse({error:"The conversation is too long or invalid. Please start a new chat."},400,corsHeaders);
     }
+    const history = historyInput;
     if (!env.OPENAI_API_KEY) return jsonResponse({error:"The assistant is not configured yet."},503,corsHeaders);
     if (!await verifyTurnstile(body.turnstileToken,env,"assistant-chat")) {
       return jsonResponse({error:"Complete the security check before sending your message."},403,corsHeaders);
