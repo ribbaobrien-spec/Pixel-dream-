@@ -322,11 +322,14 @@ async function handleIdeas(request, env, corsHeaders) {
 async function handleAssistant(request, env, corsHeaders) {
   if (request.method !== "POST") return jsonResponse({error:"Method not allowed."},405,corsHeaders);
   try {
-    const body = await readJsonRequest(request, 8192);
+    const body = await readJsonRequest(request, 16 * 1024);
     const message = cleanText(body.message);
     const historyInput = body.history === undefined ? [] : body.history;
+    const historySize = Array.isArray(historyInput)
+      ? historyInput.reduce((total,item) => total + (typeof item?.content === "string" ? item.content.length : 0),0)
+      : 0;
     if (!message || message.length > 1000) return jsonResponse({error:"Write a message of 1–1000 characters."},400,corsHeaders);
-    if (!Array.isArray(historyInput) || historyInput.length > 8 || historyInput.some(item => !item || !["user","assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 1000)) {
+    if (!Array.isArray(historyInput) || historyInput.length > 8 || historySize > 12000 || historyInput.some(item => !item || !["user","assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 4000)) {
       return jsonResponse({error:"The conversation is too long or invalid. Please start a new chat."},400,corsHeaders);
     }
     const history = historyInput;
