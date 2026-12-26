@@ -324,6 +324,13 @@ async function handleAssistant(request, env, corsHeaders) {
   try {
     const body = await readJsonRequest(request, 16 * 1024);
     const message = cleanText(body.message);
+    const workspaceIds = new Set(["homeWorkspace","createWorkspace","imageEditorWorkspace","exchangeWorkspace","ideasWorkspace","studioWorkspace","marketplaceWorkspace","videoWorkspace"]);
+    const workspaceId = workspaceIds.has(body.workspaceId) ? body.workspaceId : "createWorkspace";
+    const workspaceLabels = {
+      homeWorkspace:"Home", createWorkspace:"Creative Studio", imageEditorWorkspace:"Image Editor",
+      exchangeWorkspace:"Company Exchange", ideasWorkspace:"Ideas", studioWorkspace:"My Studio",
+      marketplaceWorkspace:"Marketplace", videoWorkspace:"Video Studio"
+    };
     const historyInput = body.history === undefined ? [] : body.history;
     const historySize = Array.isArray(historyInput)
       ? historyInput.reduce((total,item) => total + (typeof item?.content === "string" ? item.content.length : 0),0)
@@ -337,7 +344,7 @@ async function handleAssistant(request, env, corsHeaders) {
     if (!await verifyTurnstile(body.turnstileToken,env,"assistant-chat")) {
       return jsonResponse({error:"Complete the security check before sending your message."},403,corsHeaders);
     }
-    const instructions = "You are Pixel Dream Assistant, a friendly, practical helper inside the Pixel Dream creative app. Help users navigate the app and create wallpapers, use their own photos, improve image prompts, design logo concepts, make marketing visuals, edit images, use Pixel Art, manage their local library, and understand the company exchange and private marketplace drafts. Give clear step-by-step guidance suitable for beginners. Be honest about limits: image generation uses the app's protected Cloudflare service; saved library items are stored in the current browser/device; video generation, public marketplace sales, payments, accounts, and cloud sync are not currently active unless the app explicitly shows otherwise. Never ask for passwords, API keys, payment credentials, or private personal data. Do not claim to perform actions in the app; explain how the user can do them. Keep replies concise and helpful.";
+    const instructions = "You are Pixel Dream Assistant, a friendly, practical helper inside the Pixel Dream creative app. Help users navigate the studio and create wallpapers, use their own photos, improve image prompts, design logo concepts, make marketing visuals, edit images, use Pixel Art, manage their local library, and understand the company exchange and private marketplace drafts. Give clear step-by-step guidance suitable for beginners. Be honest about limits: image generation uses the app's protected Cloudflare service; saved library items are stored in the current browser/device; video generation, public marketplace sales, payments, accounts, and cloud sync are not currently active unless the app explicitly shows otherwise. Never ask for passwords, API keys, payment credentials, or private personal data. Do not claim to perform actions in the app; explain how the user can do them. Keep replies concise and helpful. The user is currently viewing the " + workspaceLabels[workspaceId] + " workspace. Prioritize guidance relevant to that workspace, but answer broader questions when asked.";
     const input = [
       {role:"system",content:instructions},
       ...history.map(item => ({role:item.role,content:item.content})),
