@@ -52,7 +52,7 @@
       const response = await fetch(API_URL,{
         method:"POST",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body:JSON.stringify({message,history:history.slice(-8),turnstileToken:token})
+        body:JSON.stringify({message,history:history.slice(-8),workspaceId:(document.querySelector('.workspace-tab[aria-selected="true"]')?.getAttribute("aria-controls") || "createWorkspace"),turnstileToken:token})
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The assistant is unavailable. Please try again.");
