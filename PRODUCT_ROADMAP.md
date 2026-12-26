@@ -123,3 +123,10 @@ Each stage requires mobile/desktop checks, security review, regression checks fo
 - Conversation history is limited to eight short messages. The Worker validates message and history shape/size before forwarding the request. Assistant replies are rendered as text, not HTML.
 - GitHub Pages deployment publishes the interface and browser client only. The updated worker.js must be deployed separately to the existing Cloudflare Worker before live chat can work. The existing OPENAI_API_KEY and TURNSTILE_SECRET secrets must remain configured; no new key is required.
 - Live chat remains unverified until the Worker update is deployed and a successful Turnstile-protected conversation is tested.
+
+
+### Stage 6 — Workspace-aware Pixel Dream Assistant (source implemented; Worker release pending)
+- The assistant client sends only the currently selected workspace identifier, not page content or private library data.
+- The Worker accepts a fixed allowlist of workspace IDs and adds the corresponding workspace name to the assistant instructions; unknown values fall back to Creative Studio.
+- This provides more relevant guidance without granting the assistant access to user files, local storage, or browser contents.
+- Deploy the updated Worker separately from GitHub Pages and verify a Turnstile-protected conversation in each major workspace before marking this feature live.
