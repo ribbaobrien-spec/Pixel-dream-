@@ -18,6 +18,19 @@
     if (open) input.focus();
     else launcher.focus();
   }
+  function getRequestHistory() {
+    const recent = history.slice(-8);
+    let totalCharacters = recent.reduce((total, item) => total + item.content.length, 0);
+    // Match the Worker’s 12,000-character aggregate history limit. Remove
+    // complete oldest turns so long conversations remain usable without
+    // sending oversized requests.
+    while (recent.length > 1 && totalCharacters > 12000) {
+      const removed = recent.splice(0, Math.min(2, recent.length));
+      totalCharacters -= removed.reduce((total, item) => total + item.content.length, 0);
+    }
+    return recent;
+  }
+
   function addMessage(role, content) {
     const node = document.createElement("article");
     node.className = "pd-assistant-message " + role;
@@ -52,7 +65,7 @@
       const response = await fetch(API_URL,{
         method:"POST",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body:JSON.stringify({message,history:history.slice(-8),workspaceId:(document.querySelector('.workspace-tab[aria-selected="true"]')?.getAttribute("aria-controls") || "createWorkspace"),turnstileToken:token})
+        body:JSON.stringify({message,history:getRequestHistory(),workspaceId:(document.querySelector('.workspace-tab[aria-selected="true"]')?.getAttribute("aria-controls") || "createWorkspace"),turnstileToken:token})
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The assistant is unavailable. Please try again.");
