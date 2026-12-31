@@ -57,19 +57,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const update = fetch(request)
-        .then((response) => {
-          if (response.ok && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached || Response.error());
-
-      return cached || update;
+  const cachedResponse = caches.match(request);
+  const updateResponse = fetch(request)
+    .then(async (response) => {
+      if (response.ok && response.type === "basic") {
+        const copy = response.clone();
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, copy);
+      }
+      return response;
     })
-  );
+    .catch(async () => (await cachedResponse) || Response.error());
+
+  // Keep the background cache write alive even when a cached response is
+  // returned immediately to the page.
+  event.waitUntil(updateResponse.then(() => undefined));
+  event.respondWith(cachedResponse.then((cached) => cached || updateResponse));
 });
