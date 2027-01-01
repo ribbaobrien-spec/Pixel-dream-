@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixel-dream-shell-v27";
+const CACHE_NAME = "pixel-dream-shell-v28";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -51,8 +51,13 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    // Prefer the exact cached page (including workspace.html) when offline;
+    // ignore query strings so links with tracking or UI parameters still work.
+    const cachedPage = caches.match(request, { ignoreSearch: true });
     event.respondWith(
-      fetch(request).catch(() => caches.match("./index.html"))
+      fetch(request).catch(() =>
+        cachedPage.then((cached) => cached || caches.match("./index.html"))
+      )
     );
     return;
   }
