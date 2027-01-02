@@ -9,7 +9,7 @@
   });
   const put=async value=>{const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(value);tx.oncomplete=()=>{db.close();resolve(value);};tx.onerror=()=>{db.close();reject(tx.error||new Error("Could not save this creation."));};tx.onabort=()=>{db.close();reject(tx.error||new Error("Save was cancelled."));};});};
   const all=async()=>{const db=await openDb();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,"readonly").objectStore(STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result||[]);};req.onerror=()=>{db.close();reject(req.error);};});};
-  const remove=async id=>{const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error||new Error("Could not delete this creation."));};});};
+  const remove=async id=>{const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error||new Error("Could not delete this creation."));};tx.onabort=()=>{db.close();reject(tx.error||new Error("Delete was cancelled."));};});};
   const gallery=document.getElementById("creationGallery"),count=document.getElementById("savedCount"),status=document.getElementById("creatorStatus");
   const resultStatus=document.getElementById("libraryResultStatus"),search=document.getElementById("librarySearch"),typeFilter=document.getElementById("libraryType"),sortFilter=document.getElementById("librarySort");
   const urls=new Set();let cachedItems=[];
